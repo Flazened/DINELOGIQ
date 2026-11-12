@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>DINELOGIQ - {{ $menuItem->name ?? 'Detail Menu' }}</title>
+    <title>DINELOGIQ - {{ $menuItem->name ?? 'Menu Detail' }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -15,18 +15,18 @@
     <div class="bg-[#7F0017] w-full min-h-screen px-4 sm:px-6 lg:px-12 py-10">
         <div class="max-w-6xl mx-auto bg-white w-full rounded-4xl shadow-2xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
             
-            <!-- Ornamen Estetika Background -->
+            <!-- Aesthetic Background Ornament -->
             <div class="absolute -top-16 -right-16 w-48 h-48 bg-amber-100/50 rounded-full pointer-events-none"></div>
 
-            <!-- Tombol Kembali & Kategori Badge -->
+            <!-- Back Button & Category Badge -->
             <div class="flex items-center justify-between mb-8 relative z-10">
                 <a href="{{ route('menu') }}" class="inline-flex items-center gap-2 text-gray-600 hover:text-[#7F0017] font-bold transition">
                     <img src="{{ asset('img/Icon/back.png') }}" alt="back" class="h-10 w-10 hover:scale-105 duration-200">
-                    <span class="text-sm">Kembali ke Menu</span>
+                    <span class="text-sm">Back to Menu</span>
                 </a>
 
                 <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#004643] text-white shadow-sm">
-                    {{ $menuItem->category->name ?? 'Menu Unggulan' }}
+                    {{ $menuItem->category->name ?? 'Featured Menu' }}
                 </span>
             </div>
 
@@ -38,7 +38,7 @@
 
             <div class="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-14 relative z-10">
 
-                <!-- KIRI: Gambar Menu Utama -->
+                <!-- LEFT: Main Menu Image -->
                 <div class="flex flex-col items-center">
                     <div class="bg-[#E4DEB9] rounded-full p-8 w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px] flex justify-center items-center shadow-inner relative group">
                         <img src="{{ asset('img/Food/' . ($menuItem->image ?? 'ShoyuRamen.png')) }}" 
@@ -52,11 +52,11 @@
                     </div>
 
                     <p class="text-xs text-gray-400 mt-4 italic text-center">
-                        Disajikan segar dan hangat dengan bahan pilihan setiap hari
+                        Served fresh and warm with select ingredients every day
                     </p>
                 </div>
 
-                <!-- KANAN: Form Kustomisasi Interaktif -->
+                <!-- RIGHT: Interactive Customization Form -->
                 <div class="flex-1 w-full">
                     
                     <div class="flex items-start justify-between gap-4">
@@ -69,26 +69,26 @@
                             </p>
                         </div>
                         
-                        <button onclick="toggleLike(this)" class="p-2 rounded-full hover:bg-gray-100 transition" title="Sukai menu ini">
+                        <button onclick="toggleLike(this)" class="p-2 rounded-full hover:bg-gray-100 transition" title="Like this menu">
                             <img src="{{ asset('img/Icon/Like.png') }}" alt="Favorite" class="h-8 w-8 duration-200">
                         </button>
                     </div>
 
                     <p class="text-gray-600 text-sm sm:text-base mt-4 leading-relaxed border-b border-gray-100 pb-5">
-                        {{ $menuItem->description ?? 'Nikmati perpaduan cita rasa autentik khas DINELOGIQ yang diracik khusus untuk memanjakan lidah Anda.' }}
+                        {{ $menuItem->description ?? 'Enjoy the authentic flavor blend of DINELOGIQ specially crafted to delight your palate.' }}
                     </p>
 
-                    <!-- FORM PEMESANAN & ADD-ONS INTERAKTIF -->
+                    <!-- ORDER FORM & INTERACTIVE ADD-ONS -->
                     <form id="addToCartForm" action="{{ route('cart.add') }}" method="POST" class="mt-6 space-y-6">
                         @csrf
                         <input type="hidden" name="menu_id" value="{{ $menuItem->id }}">
                         <input type="hidden" name="notes" id="finalNotes">
 
-                        <!-- 1. Pilihan Ukuran / Porsi (Jika Ada) -->
+                        <!-- 1. Size / Portion Options (If Any) -->
                         @if(!empty($customization['has_size']) && !empty($customization['sizes']))
                             <div>
                                 <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-2">
-                                    Pilih Porsi / Ukuran:
+                                    Choose Portion / Size:
                                 </label>
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                                     @foreach($customization['sizes'] as $idx => $size)
@@ -107,7 +107,7 @@
                                                     {{ $size['extra_price'] > 0 ? '+Rp ' . number_format($size['extra_price'], 0, ',', '.') : '-Rp ' . number_format(abs($size['extra_price']), 0, ',', '.') }}
                                                 </span>
                                             @else
-                                                <span class="text-[11px] text-gray-400">Harga Standar</span>
+                                                <span class="text-[11px] text-gray-400">Standard Price</span>
                                             @endif
                                         </label>
                                     @endforeach
@@ -115,12 +115,12 @@
                             </div>
                         @endif
 
-                        <!-- 2. Opsi Kemanisan & Es (Khusus Minuman) -->
+                        <!-- 2. Sweetness & Ice Options (Beverages) -->
                         @if(!empty($customization['sweetness']))
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-2">
-                                        Tingkat Kemanisan:
+                                        Sweetness Level:
                                     </label>
                                     <select id="sweetnessSelect" class="w-full border-2 border-gray-200 rounded-2xl px-4 py-2.5 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:border-[#7F0017]">
                                         @foreach($customization['sweetness'] as $sweet)
@@ -132,7 +132,7 @@
                                 @if(!empty($customization['ice']))
                                     <div>
                                         <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-2">
-                                            Pilihan Es Batu:
+                                            Ice Option:
                                         </label>
                                         <select id="iceSelect" class="w-full border-2 border-gray-200 rounded-2xl px-4 py-2.5 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:border-[#7F0017]">
                                             @foreach($customization['ice'] as $ice)
@@ -144,11 +144,11 @@
                             </div>
                         @endif
 
-                        <!-- 3. Opsi Kepedasan (Khusus Ramen / Makanan Utama) -->
+                        <!-- 3. Spiciness Options (Ramen / Main Course) -->
                         @if(!empty($customization['spiciness']))
                             <div>
                                 <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-2">
-                                    Tingkat Kepedasan Kuah:
+                                    Soup Spiciness Level:
                                 </label>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                     @foreach($customization['spiciness'] as $sIdx => $spice)
@@ -161,11 +161,11 @@
                             </div>
                         @endif
 
-                        <!-- 4. Opsi Seasoning (Khusus Appetizer) -->
+                        <!-- 4. Seasoning Options (Appetizer) -->
                         @if(!empty($customization['seasonings']))
                             <div>
                                 <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-2">
-                                    Pilihan Bumbu Tabur:
+                                    Seasoning Option:
                                 </label>
                                 <select id="seasoningSelect" class="w-full border-2 border-gray-200 rounded-2xl px-4 py-2.5 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:border-[#7F0017]">
                                     @foreach($customization['seasonings'] as $seasoning)
@@ -175,14 +175,14 @@
                             </div>
                         @endif
 
-                        <!-- 5. KARTU ADD-ONS POPULER YANG SESUAI KATEGORI -->
+                        <!-- 5. CATEGORY-MATCHED POPULAR ADD-ONS -->
                         @if(!empty($customization['addons']) && count($customization['addons']) > 0)
                             <div class="pt-2">
                                 <div class="flex items-center justify-between mb-3">
                                     <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider">
-                                        {{ $customization['title'] ?? 'Add-ons Populer' }}
+                                        {{ $customization['title'] ?? 'Popular Add-ons' }}
                                     </label>
-                                    <span class="text-[11px] text-gray-400 italic">Pilih yang Anda sukai</span>
+                                    <span class="text-[11px] text-gray-400 italic">Choose what you like</span>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -214,23 +214,23 @@
                             </div>
                         @endif
 
-                        <!-- 6. Catatan Khusus untuk Dapur -->
+                        <!-- 6. Special Notes for Kitchen -->
                         <div>
                             <label class="block text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-1">
-                                Catatan Tambahan (Opsional):
+                                Additional Notes (Optional):
                             </label>
                             <input type="text" 
                                    id="customerNotesInput" 
-                                   placeholder="Contoh: jangan terlalu panas, sendok dipisah" 
+                                   placeholder="e.g. extra nori, spoon separated" 
                                    class="w-full border-2 border-gray-200 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#7F0017]">
                         </div>
 
-                        <!-- 7. SECTION TOTAL & SUBMIT (LIVE CALCULATOR) -->
+                        <!-- 7. TOTAL SECTION & SUBMIT (LIVE CALCULATOR) -->
                         <div class="bg-gray-50 p-5 rounded-3xl border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-inner">
                             
-                            <!-- Counter Kuantitas -->
+                            <!-- Quantity Counter -->
                             <div>
-                                <label class="block text-xs font-extrabold text-gray-500 uppercase mb-1">Jumlah Porsi</label>
+                                <label class="block text-xs font-extrabold text-gray-500 uppercase mb-1">Quantity</label>
                                 <div class="inline-flex items-center border-2 border-gray-300 rounded-2xl bg-white px-2 py-1 shadow-sm">
                                     <button type="button" onclick="adjustQty(-1)" class="w-8 h-8 flex items-center justify-center text-xl font-black text-gray-600 hover:bg-gray-100 rounded-full">−</button>
                                     <input type="number" id="detailQty" name="quantity" value="1" min="1" max="99" class="w-12 text-center font-black text-lg focus:outline-none" onchange="calculateLiveTotal()">
@@ -240,13 +240,13 @@
 
                             <!-- Total Amount Display -->
                             <div class="text-center sm:text-right">
-                                <span class="text-xs uppercase font-extrabold text-gray-400 tracking-wider">Total Harga Pesanan</span>
+                                <span class="text-xs uppercase font-extrabold text-gray-400 tracking-wider">Total Order Price</span>
                                 <p class="text-3xl font-black text-[#7F0017] tracking-tight">
                                     Rp <span id="liveTotalDisplay">{{ number_format($menuItem->price, 0, ',', '.') }}</span>
                                 </p>
                             </div>
 
-                            <!-- Tombol Submit -->
+                            <!-- Submit Button -->
                             <button type="button" onclick="submitCustomizedOrder()" class="w-full sm:w-auto bg-[#7F0017] hover:bg-amber-900 text-white font-black text-base px-9 py-4 rounded-full duration-300 shadow-xl hover:scale-105 flex items-center justify-center gap-2">
                                 <img src="{{ asset('img/Icon/Cart.png') }}" class="h-5 w-auto filter invert brightness-0" alt="Cart">
                                 <span>Add to Cart</span>
@@ -271,7 +271,7 @@
         let selectedAddons = []; // list of {name, price}
         let currentQty = 1;
 
-        // Inisialisasi awal jika ada opsi size
+        // Initial setup if size option exists
         document.addEventListener('DOMContentLoaded', () => {
             const checkedSize = document.querySelector('input[name="size_option"]:checked');
             if (checkedSize) {
@@ -311,14 +311,14 @@
             const checkbox = card.querySelector('.addon-checkbox');
 
             if (index > -1) {
-                // Batalkan seleksi
+                // Deselect
                 selectedAddons.splice(index, 1);
                 card.classList.remove('border-[#7F0017]', 'bg-red-50/70', 'shadow-md');
                 card.classList.add('border-gray-200', 'bg-white');
                 checkbox.classList.remove('bg-[#7F0017]', 'border-[#7F0017]');
                 checkbox.classList.add('border-gray-300', 'text-transparent');
             } else {
-                // Aktifkan seleksi
+                // Select
                 selectedAddons.push({ name: addonName, price: price });
                 card.classList.remove('border-gray-200', 'bg-white');
                 card.classList.add('border-[#7F0017]', 'bg-red-50/70', 'shadow-md');
@@ -356,33 +356,33 @@
         function submitCustomizedOrder() {
             let notesParts = [];
 
-            // Porsi / Size
+            // Portion / Size
             if (selectedSizeLabel) {
-                notesParts.push('Porsi: ' + selectedSizeLabel);
+                notesParts.push('Portion: ' + selectedSizeLabel);
             }
 
             // Sweetness
             const sweetness = document.getElementById('sweetnessSelect');
             if (sweetness) {
-                notesParts.push('Manis: ' + sweetness.value);
+                notesParts.push('Sweetness: ' + sweetness.value);
             }
 
             // Ice
             const ice = document.getElementById('iceSelect');
             if (ice) {
-                notesParts.push('Es: ' + ice.value);
+                notesParts.push('Ice: ' + ice.value);
             }
 
-            // Spice
+            // Spiciness
             const checkedSpice = document.querySelector('input[name="spice_option"]:checked');
             if (checkedSpice) {
-                notesParts.push('Kepedasan: ' + checkedSpice.value);
+                notesParts.push('Spiciness: ' + checkedSpice.value);
             }
 
             // Seasoning
             const seasoning = document.getElementById('seasoningSelect');
             if (seasoning) {
-                notesParts.push('Bumbu: ' + seasoning.value);
+                notesParts.push('Seasoning: ' + seasoning.value);
             }
 
             // Add-ons
@@ -391,10 +391,10 @@
                 notesParts.push('Add-ons: ' + addonNames);
             }
 
-            // Catatan pembeli
+            // Customer notes
             const custNotes = document.getElementById('customerNotesInput').value.trim();
             if (custNotes) {
-                notesParts.push('Catatan: ' + custNotes);
+                notesParts.push('Notes: ' + custNotes);
             }
 
             document.getElementById('finalNotes').value = notesParts.join(' | ');

@@ -51,7 +51,7 @@
         
         <div class="relative z-10 flex justify-items-center grid grid-cols-1 sm:grid-cols-2 gap-10">
             
-            {{-- Kotak Combo Bagian 1 --}}
+            {{-- Combo Box Part 1 --}}
             <div class="flex bg-[#FDFCE7] h-60 w-160 rounded-4xl ml-20">
                 <div class="px-5 py-5">
                     <h1 class="text-[#CE0C11] text-6xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">COMBO 1</h1>
@@ -68,7 +68,7 @@
                 <img src="{{ asset('img/Food/HomeCombo1.png') }}" class="h-70" alt="Combo 1">    
             </div>
         
-            {{-- Kotak Combo Bagian 2 --}}
+            {{-- Combo Box Part 2 --}}
             <div class="relative z-10 flex bg-[#FDFCE7] h-60 w-160 rounded-4xl mr-20">
                 <div class="px-5 py-5">
                     <h1 class="text-[#CE0C11] text-6xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">COMBO 2</h1>
@@ -85,7 +85,7 @@
                 <img src="{{ asset('img/Food/HomeCombo2.png') }}" class="h-60" alt="Combo 2">   
             </div>
         
-            {{-- Kotak Combo Bagian 3 --}}
+            {{-- Combo Box Part 3 --}}
             <div class="relative z-10 flex bg-[#FDFCE7] h-60 w-160 rounded-4xl ml-20">
                 <div class="px-5 py-5">
                     <h1 class="text-[#CE0C11] text-6xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">COMBO 3</h1>
@@ -102,7 +102,7 @@
                 <img src="{{ asset('img/Food/HomeCombo3.png') }}" class="h-60" alt="Combo 3">   
             </div>
         
-            {{-- Kotak Combo Bagian 4 --}}
+            {{-- Combo Box Part 4 --}}
             <div class="relative z-10 flex bg-[#FDFCE7] h-60 w-160 rounded-4xl mr-20">
                 <div class="px-5 py-5">
                     <h1 class="text-[#CE0C11] text-6xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">COMBO 4</h1>
@@ -136,7 +136,7 @@
         
         <div class="flex ml-10 mt-10">
             <div>
-                {{-- Baris 1 Tim --}}
+                {{-- Team Row 1 --}}
                 <div class="flex gap-8">
                     {{-- Member 1 --}}
                     <div class="bg-[#F7F7F7] h-80 w-120 rounded-4xl">
@@ -163,7 +163,7 @@
                     </div>
                 </div>
                 
-                {{-- Baris 2 Tim --}}
+                {{-- Team Row 2 --}}
                 <div class="flex gap-8 mt-8">
                     {{-- Member 3 --}}
                     <div class="bg-[#F7F7F7] h-80 w-120 rounded-4xl">
@@ -191,7 +191,7 @@
                 </div>
             </div>
             
-            {{-- Deskripsi About Us --}}
+            {{-- About Us Description --}}
             <div class="ml-20 text-[29px] px-2">
                 <p class="text-white">
                     We are a team of four students who share the same interest in creating a unique ramen shop concept. 

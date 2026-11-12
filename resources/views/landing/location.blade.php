@@ -35,7 +35,7 @@
                             <img src="{{ asset('img/Logo/Location.png') }}" class="h-12 w-10" alt="Location Icon">
                             <div>
                                 <p class="text-4xl">Jl. Sisingamangaraja,<br>Blok 3E</p>
-                                <p class="font-extralight text-[#515151] text-xl">Taman mawar, pusat kota <br>Jakarta, EX356611</p>
+                                <p class="font-extralight text-[#515151] text-xl">Rose garden, City Center <br>Jakarta, EX356611</p>
                             </div>
                         </div>
 

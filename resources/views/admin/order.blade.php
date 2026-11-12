@@ -55,7 +55,7 @@
         <header class="h-24 bg-white border-b border-gray-200 px-10 flex justify-between items-center shadow-sm">
             <div class="flex flex-col">
                 <h2 class="title-font text-3xl font-bold text-[#7F0017]">Order Management</h2>
-                <p class="text-sm text-gray-400 font-medium">Pantau pesanan pelanggan secara real-time</p>
+                <p class="text-sm text-gray-400 font-medium">Monitor customer orders in real-time</p>
             </div>
 
             <!-- USER BADGE -->
@@ -88,7 +88,7 @@
                             <th class="px-4 py-4 title-font tracking-wider text-xs font-bold text-center">Time</th>
                             <th class="px-4 py-4 title-font tracking-wider text-xs font-bold text-center">Table</th>
                             <th class="px-4 py-4 title-font tracking-wider text-xs font-bold">Customer</th>
-                            <th class="px-4 py-4 title-font tracking-wider text-xs font-bold">Item Pesanan</th>
+                            <th class="px-4 py-4 title-font tracking-wider text-xs font-bold">Ordered Items</th>
                             <th class="px-4 py-4 title-font tracking-wider text-xs font-bold text-center">Total</th>
                             <th class="px-4 py-4 title-font tracking-wider text-xs font-bold text-center">Status</th>
                         </tr>
@@ -101,10 +101,10 @@
                                     {{ $order->order_number }}
                                 </td>
                                 <td class="px-4 py-5 text-center text-gray-500 border-r border-gray-200">
-                                    {{ $order->created_at->format('H:i') }} WIB
+                                    {{ $order->created_at->format('H:i') }}
                                 </td>
                                 <td class="px-4 py-5 text-center font-bold text-gray-800 border-r border-gray-200">
-                                    Meja {{ $order->table_number }}
+                                    Table {{ $order->table_number }}
                                 </td>
                                 <td class="px-4 py-5 text-gray-900 font-bold border-r border-gray-200">
                                     {{ $order->customer_name }}
@@ -144,7 +144,7 @@
                         @empty
                             <tr>
                                 <td colspan="8" class="text-center py-12 text-gray-500 font-bold">
-                                    Belum ada pesanan yang masuk.
+                                    No incoming orders yet.
                                 </td>
                             </tr>
                         @endforelse

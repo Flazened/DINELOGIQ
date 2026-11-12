@@ -3,7 +3,7 @@
         <div>
             <!-- LOGO -->
             <div class="py-6 text-center border-b border-white/10 mb-8">
-                <!-- Ganti path gambar dengan path lokal Anda -->
+                <!-- Replace image path with your local path -->
                 <img src="{{ asset('img/Logo/Logo-Pure.png') }}" alt="Dinelogiq Logo" class="w-24 mx-auto mb-2 drop-shadow-md">
                 <h1 class="title-font text-2xl font-bold tracking-widest text-[#FFF1C7]">ADMIN</h1>
             </div>

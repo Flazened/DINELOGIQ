@@ -1,7 +1,7 @@
 <header class="relative z-10">
-  <!-- Background dengan gradient -->
+  <!-- Background with gradient -->
   <div class="bg-gradient-to-b from-black/70 h-32 bg-[#7F0017]">
-    <!-- Navigasi -->
+    <!-- Navigation -->
     <nav class="">
       <ul class="conatiner mx-auto justify-center py-6 flex gap-20">
         <li><a href="{{ route('home') }}" class="text-white font-bold text-2xl hover:text-yellow-400 underline-offset-8

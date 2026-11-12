@@ -81,7 +81,7 @@
             </div>
         @endif
 
-        {{-- Loop Dinamis Kategori dan Menu --}}
+        {{-- Dynamic Loop for Categories and Menus --}}
         @forelse($menus as $catName => $items)
             <div class="mt-20 category-block" id="category-{{ \Illuminate\Support\Str::slug($catName) }}">
                 <p class="ml-15 text-4xl text-white font-semibold tracking-wide border-b border-white/20 pb-4 inline-block">
@@ -117,13 +117,13 @@
                             </div>
                         </section>
                     @empty
-                        <p class="text-gray-400 italic ml-15">Belum ada menu di kategori ini.</p>
+                        <p class="text-gray-400 italic ml-15">No menu items in this category yet.</p>
                     @endforelse
                 </div>
             </div>
         @empty
             <div class="text-center py-20">
-                <p class="text-white text-3xl font-bold">Katalog menu sedang dipersiapkan.</p>
+                <p class="text-white text-3xl font-bold">The menu catalog is currently being prepared.</p>
             </div>
         @endforelse
 

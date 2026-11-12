@@ -100,8 +100,8 @@
                     {{-- Message --}}
                     <div class="flex flex-col mt-20">
                         <p class="text-2xl">Write your message</p>
-                        {{-- Diperbaiki menjadi <textarea> agar bisa mengetik pesan panjang (multi-line), 
-                             sambil tetap mempertahankan desain dan class yang sama persis --}}
+                        {{-- Modified to <textarea> to allow typing long messages (multi-line), 
+                             while maintaining the exact same design and classes --}}
                         <section class="h-60 w-full border border-black mt-5 rounded-[20px]">
                             <textarea class="text-black px-10 py-10 text-2xl focus:outline-none w-full h-full resize-none rounded-[20px]" placeholder="Type your message here..."></textarea>
                         </section>

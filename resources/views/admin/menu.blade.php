@@ -57,7 +57,7 @@
         <header class="h-24 bg-white border-b border-gray-200 px-10 flex justify-between items-center shadow-sm">
             <div class="flex flex-col">
                 <h2 class="title-font text-3xl font-bold text-[#7F0017]">Menu Management</h2>
-                <p class="text-sm text-gray-400 font-medium">Kelola daftar menu restoran dan status ketersediaan</p>
+                <p class="text-sm text-gray-400 font-medium">Manage restaurant menu list and availability status</p>
             </div>
 
             <!-- USER BADGE -->
@@ -83,7 +83,7 @@
 
             <!-- Top Actions Bar -->
             <div class="flex justify-between items-center">
-                <p class="text-gray-600 font-bold">Total: {{ count($menus) }} Menu Terdaftar</p>
+                <p class="text-gray-600 font-bold">Total: {{ count($menus) }} Registered Menus</p>
                 <button type="button" 
                         onclick="openAddMenuModal()"
                         class="flex items-center gap-2 bg-[#7F0017] hover:bg-[#BC002C] text-white px-7 py-3 rounded-full font-bold text-xs tracking-wider shadow-md transition">
@@ -148,7 +148,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-10 text-gray-500 font-bold">Belum ada menu di database.</td>
+                                <td colspan="6" class="text-center py-10 text-gray-500 font-bold">No menus in the database yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -189,7 +189,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-bold text-white mb-1">Image Filename (di public/img/Food/)</label>
+                        <label class="block text-sm font-bold text-white mb-1">Image Filename (in public/img/Food/)</label>
                         <input id="menuImage" name="image" type="text" placeholder="e.g. ShoyuRamen.png" class="w-full rounded-lg input-dark px-4 py-3 text-sm font-medium">
                     </div>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DINELOGIQ - Pesanan Berhasil!</title>
+    <title>DINELOGIQ - Order Successful!</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -20,16 +20,16 @@
                 </svg>
             </div>
 
-            <h1 class="text-3xl lg:text-4xl font-black text-gray-900 mb-2">Terima Kasih Atas Pesanan Anda!</h1>
-            <p class="text-gray-600 mb-6 text-lg">Pesanan Anda telah diterima oleh dapur DINELOGIQ dan sedang disiapkan.</p>
+            <h1 class="text-3xl lg:text-4xl font-black text-gray-900 mb-2">Thank You for Your Order!</h1>
+            <p class="text-gray-600 mb-6 text-lg">Your order has been received by DINELOGIQ kitchen and is being prepared.</p>
 
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 max-w-lg mx-auto mb-8 shadow-sm">
-                <p class="text-xs uppercase font-extrabold text-amber-800 tracking-wider mb-1">Nomor Pesanan Unik</p>
+                <p class="text-xs uppercase font-extrabold text-amber-800 tracking-wider mb-1">Unique Order Number</p>
                 <p class="text-3xl font-black text-[#7F0017] tracking-wider">{{ $order->order_number }}</p>
                 <div class="mt-4 pt-4 border-t border-amber-200/60 flex justify-around text-sm text-gray-700">
                     <div>
-                        <span class="block text-xs text-gray-500">Nomor Meja</span>
-                        <span class="font-extrabold text-lg text-gray-900">Meja {{ $order->table_number }}</span>
+                        <span class="block text-xs text-gray-500">Table Number</span>
+                        <span class="font-extrabold text-lg text-gray-900">Table {{ $order->table_number }}</span>
                     </div>
                     <div>
                         <span class="block text-xs text-gray-500">Status</span>
@@ -38,15 +38,15 @@
                         </span>
                     </div>
                     <div>
-                        <span class="block text-xs text-gray-500">Metode Bayar</span>
+                        <span class="block text-xs text-gray-500">Payment Method</span>
                         <span class="font-extrabold text-lg text-gray-900 uppercase">{{ $order->payment_method }}</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Rincian Item -->
+            <!-- Item Breakdown -->
             <div class="text-left border border-gray-200 rounded-2xl p-6 mb-8 bg-[#FAFAFA]">
-                <h3 class="font-bold text-lg text-gray-900 mb-4 border-b pb-2">Rincian Menu</h3>
+                <h3 class="font-bold text-lg text-gray-900 mb-4 border-b pb-2">Order Summary</h3>
                 <div class="divide-y divide-gray-200">
                     @foreach($order->items as $item)
                         <div class="py-3 flex justify-between items-center text-sm">
@@ -54,7 +54,7 @@
                                 <span class="font-bold text-gray-900">{{ $item->menu_item_name }}</span>
                                 <span class="text-gray-500">× {{ $item->quantity }}</span>
                                 @if(!empty($item->notes))
-                                    <p class="text-xs text-gray-400 italic">Catatan: {{ $item->notes }}</p>
+                                    <p class="text-xs text-gray-400 italic">Notes: {{ $item->notes }}</p>
                                 @endif
                             </div>
                             <span class="font-extrabold text-gray-800">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</span>
@@ -62,17 +62,17 @@
                     @endforeach
                 </div>
                 <div class="border-t-2 border-gray-300 pt-4 mt-2 flex justify-between items-center text-lg font-black text-gray-900">
-                    <span>Total Pembayaran:</span>
+                    <span>Total Payment:</span>
                     <span class="text-[#7F0017] text-2xl">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</span>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="{{ route('order.track', ['order_number' => $order->order_number]) }}" class="bg-[#7F0017] hover:bg-amber-900 text-white font-bold py-3.5 px-8 rounded-full duration-200 shadow-md">
-                    Lacak Status Pesanan
+                    Track Order Status
                 </a>
                 <a href="{{ route('menu') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3.5 px-8 rounded-full duration-200">
-                    Kembali ke Menu
+                    Back to Menu
                 </a>
             </div>
 

@@ -31,7 +31,7 @@
             <div class="flex items-center gap-3">
                 <span class="text-white font-black text-2xl tracking-wide flex items-center gap-2">
                     <img src="{{ asset('img/Icon/Cart.png') }}" class="h-7 w-auto" alt="Cart">
-                    Pesanan Tamu
+                    Guest Order
                 </span>
             </div>
             
@@ -40,14 +40,14 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Riwayat Pembelian
+                    Order History
                 </a>
 
                 <a href="{{ route('order.track') }}" class="bg-amber-400 hover:bg-amber-300 text-gray-900 font-extrabold text-sm px-5 py-2.5 rounded-full transition duration-300 flex items-center gap-2 shadow-md">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                    Lacak Pesanan
+                    Track Order
                 </a>
             </div>
         </div>
@@ -60,17 +60,17 @@
                 <div class="bg-white rounded-4xl p-6 lg:p-8 shadow-2xl">
                     <div class="flex px-2 py-3 justify-between items-center border-b border-gray-200">
                         <div class="flex items-center gap-3">
-                            <h2 class="font-black text-2xl text-gray-900">Keranjang Saat Ini</h2>
+                            <h2 class="font-black text-2xl text-gray-900">Current Cart</h2>
                             <span class="bg-[#7F0017] text-white text-xs font-extrabold px-3 py-1 rounded-full">
-                                {{ count($items) }} Menu
+                                {{ count($items) }} Items
                             </span>
                         </div>
                         @if(!empty($items))
-                            <form action="{{ route('cart.clear') }}" method="POST" onsubmit="return confirm('Kosongkan semua item di keranjang?')">
+                            <form action="{{ route('cart.clear') }}" method="POST" onsubmit="return confirm('Clear all items in your cart?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-bold text-red-600 hover:text-red-800 transition">
-                                    Hapus Semua
+                                    Clear All
                                 </button>
                             </form>
                         @endif
@@ -79,10 +79,10 @@
                     @if(empty($items))
                         <div class="text-center py-12">
                             <img src="{{ asset('img/Icon/Cart.png') }}" class="h-16 w-auto mx-auto opacity-30 mb-3 filter grayscale" alt="Empty Cart">
-                            <p class="text-xl font-bold text-gray-600 mb-1">Keranjang Belanja Kosong</p>
-                            <p class="text-gray-400 text-sm mb-5">Silakan tambahkan hidangan favorit Anda dari menu.</p>
+                            <p class="text-xl font-bold text-gray-600 mb-1">Your Cart is Empty</p>
+                            <p class="text-gray-400 text-sm mb-5">Please add your favorite dishes from the menu.</p>
                             <a href="{{ route('menu') }}" class="inline-block bg-[#7F0017] text-white font-bold px-7 py-2.5 rounded-full hover:bg-amber-900 duration-200 shadow-md text-sm">
-                                Buka Katalog Menu
+                                Explore Menu Catalog
                             </a>
                         </div>
                     @else
@@ -95,7 +95,7 @@
                                              onerror="this.src='{{ asset('img/Food/ShoyuRamen.png') }}'">
                                         <div>
                                             <p class="font-extrabold text-lg text-gray-900">{{ $item['name'] }}</p>
-                                            <p class="text-xs font-semibold text-gray-500">Rp {{ number_format($item['price'], 0, ',', '.') }} / porsi</p>
+                                            <p class="text-xs font-semibold text-gray-500">Rp {{ number_format($item['price'], 0, ',', '.') }} / portion</p>
                                             @if(!empty($item['notes']))
                                                 <p class="text-xs italic text-gray-400 mt-1">"{{ $item['notes'] }}"</p>
                                             @endif
@@ -134,7 +134,7 @@
                                         <form action="{{ route('cart.remove', $item['id']) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="hover:opacity-75 transition p-1" title="Hapus menu">
+                                            <button type="submit" class="hover:opacity-75 transition p-1" title="Remove item">
                                                 <img src="{{ asset('img/Icon/delete.png') }}" class="w-6 h-6" alt="Delete">
                                             </button>
                                         </form>
@@ -145,16 +145,16 @@
                     @endif
                 </div>
 
-                <!-- Section: Riwayat Pesanan Saya & Detail Produk Pembelian -->
+                <!-- Section: My Order History & Purchase Details -->
                 @if(isset($recentOrders) && $recentOrders->isNotEmpty())
                     <div class="bg-white rounded-4xl p-6 lg:p-8 shadow-2xl">
                         <div class="flex items-center justify-between pb-4 border-b border-gray-200 mb-6">
                             <div>
-                                <h3 class="font-black text-2xl text-gray-900">Riwayat Pembelian Anda</h3>
-                                <p class="text-xs text-gray-500">Daftar transaksi dan detail produk yang Anda pesan dalam kunjungan ini</p>
+                                <h3 class="font-black text-2xl text-gray-900">Your Order History</h3>
+                                <p class="text-xs text-gray-500">List of transactions and item details ordered during this visit</p>
                             </div>
                             <a href="{{ route('order.history') }}" class="text-xs font-bold text-[#7F0017] hover:underline">
-                                Lihat Semua →
+                                View All →
                             </a>
                         </div>
 
@@ -163,9 +163,9 @@
                                 <div class="border border-gray-200 rounded-3xl p-5 bg-[#FAFAFA] hover:shadow-md transition">
                                     <div class="flex flex-wrap justify-between items-center pb-3 border-b border-gray-200 gap-2">
                                         <div>
-                                            <span class="text-[11px] font-extrabold text-gray-400 uppercase">Nomor Order</span>
+                                            <span class="text-[11px] font-extrabold text-gray-400 uppercase">Order Number</span>
                                             <p class="text-lg font-black text-[#7F0017]">{{ $order->order_number }}</p>
-                                            <p class="text-xs text-gray-500">Meja {{ $order->table_number }} • {{ $order->created_at->format('H:i') }} WIB</p>
+                                            <p class="text-xs text-gray-500">Table {{ $order->table_number }} • {{ $order->created_at->format('H:i') }}</p>
                                         </div>
                                         
                                         <div class="flex items-center gap-3">
@@ -182,14 +182,14 @@
                                                 {{ $order->status }}
                                             </span>
                                             <a href="{{ route('order.track', ['order_number' => $order->order_number]) }}" class="bg-[#7F0017] text-white hover:bg-amber-900 px-3.5 py-1.5 rounded-xl font-bold text-xs transition shadow-sm">
-                                                Lacak
+                                                Track
                                             </a>
                                         </div>
                                     </div>
 
-                                    <!-- Detail Produk per Item Pesanan -->
+                                    <!-- Product Details per Order Item -->
                                     <div class="pt-4 space-y-3">
-                                        <p class="text-xs font-extrabold text-gray-600 uppercase tracking-wider">Detail Produk Dipesan:</p>
+                                        <p class="text-xs font-extrabold text-gray-600 uppercase tracking-wider">Ordered Item Details:</p>
                                         @foreach($order->items as $item)
                                             <div class="flex items-center justify-between text-sm py-1 bg-white p-3 rounded-xl border border-gray-100">
                                                 <div class="flex items-center gap-3">
@@ -198,7 +198,7 @@
                                                          onerror="this.src='{{ asset('img/Food/ShoyuRamen.png') }}'">
                                                     <div>
                                                         <p class="font-bold text-gray-900">{{ $item->menu_item_name }}</p>
-                                                        <p class="text-xs text-gray-500">Rp {{ number_format($item->menu_item_price, 0, ',', '.') }} × {{ $item->quantity }} porsi</p>
+                                                        <p class="text-xs text-gray-500">Rp {{ number_format($item->menu_item_price, 0, ',', '.') }} × {{ $item->quantity }} portions</p>
                                                         @if(!empty($item->notes))
                                                             <p class="text-[11px] text-gray-400 italic">"{{ $item->notes }}"</p>
                                                         @endif
@@ -212,7 +212,7 @@
                                     </div>
 
                                     <div class="mt-4 pt-3 border-t border-gray-200 flex justify-between items-center text-sm">
-                                        <span class="text-gray-500 font-semibold">Total Pembayaran:</span>
+                                        <span class="text-gray-500 font-semibold">Total Payment:</span>
                                         <span class="text-lg font-black text-[#7F0017]">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</span>
                                     </div>
                                 </div>
@@ -228,12 +228,12 @@
                 
                 <!-- Order Summary Card -->
                 <div class="bg-white rounded-4xl p-6 lg:p-8 shadow-2xl">
-                    <p class="flex justify-center pb-4 text-2xl font-black text-gray-900 border-b border-gray-100">Ringkasan Biaya</p>
+                    <p class="flex justify-center pb-4 text-2xl font-black text-gray-900 border-b border-gray-100">Order Summary</p>
                     
                     <div class="flex justify-between mt-6 gap-2">
                         <input type="text" 
                                id="voucherInput"
-                               placeholder="Voucher Diskon"
+                               placeholder="Discount Voucher"
                                class="w-2/3 border border-gray-300 rounded-2xl h-11 px-4 text-sm focus:outline-none focus:border-[#7F0017]">
                         <button onclick="applyVoucher()" class="font-bold h-11 w-1/3 border border-gray-300 text-[#677A7E] rounded-2xl hover:bg-gray-100 transition text-sm">
                             Apply
@@ -242,20 +242,20 @@
 
                     <div class="flex flex-col mt-6 space-y-2 text-sm">
                         <div class="py-2 flex justify-between px-2">
-                            <p class="text-[#677A7E]">Subtotal Makanan:</p>
+                            <p class="text-[#677A7E]">Food Subtotal:</p>
                             <p class="font-bold text-gray-800">Rp {{ number_format($subtotal ?? 0, 0, ',', '.') }}</p>
                         </div>
                         <div class="py-2 flex justify-between px-2">
-                            <p class="text-[#677A7E]">Biaya Layanan:</p>
-                            <p class="font-bold text-emerald-600">Gratis</p>
+                            <p class="text-[#677A7E]">Service Fee:</p>
+                            <p class="font-bold text-emerald-600">Free</p>
                         </div>
                         <div class="py-2 flex justify-between px-2">
-                            <p class="text-[#677A7E]">Pajak Restoran:</p>
-                            <p class="font-bold text-gray-800">Sudah Termasuk</p>
+                            <p class="text-[#677A7E]">Restaurant Tax:</p>
+                            <p class="font-bold text-gray-800">Included</p>
                         </div>
                         <hr class="my-2 border-gray-200">
                         <div class="py-2 flex justify-between px-2 items-center">
-                            <p class="font-black text-xl text-gray-900">Total Akhir:</p>
+                            <p class="font-black text-xl text-gray-900">Grand Total:</p>
                             <p class="font-black text-2xl text-[#7F0017]">Rp {{ number_format($total ?? 0, 0, ',', '.') }}</p>
                         </div>
                     </div>
@@ -264,18 +264,18 @@
                         @if(!empty($items))
                             <button onclick="openCheckoutModal()" 
                                     class="bg-[#7F0017] text-white font-extrabold text-xl h-14 rounded-full w-full hover:bg-amber-900 duration-300 shadow-xl hover:scale-105">
-                                Checkout ({{ count($items) }} Menu)
+                                Checkout ({{ count($items) }} Items)
                             </button>
                         @else
                             <button disabled 
                                     class="bg-gray-200 text-gray-400 font-bold text-base h-14 rounded-full w-full cursor-not-allowed">
-                                Keranjang Kosong
+                                Cart is Empty
                             </button>
                         @endif
                     </div>
                 </div>
 
-                <!-- Lacak Pesanan Cepat Widget -->
+                <!-- Quick Track Order Widget -->
                 <div class="bg-white rounded-4xl p-6 lg:p-8 shadow-2xl border-t-4 border-amber-400">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
@@ -284,13 +284,13 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-black text-lg text-gray-900">Lacak Pembelian</h4>
-                            <p class="text-xs text-gray-500">Cek proses memasak di dapur</p>
+                            <h4 class="font-black text-lg text-gray-900">Track Order</h4>
+                            <p class="text-xs text-gray-500">Check kitchen cooking progress</p>
                         </div>
                     </div>
 
                     <form action="{{ route('order.track') }}" method="GET" class="mt-4">
-                        <label class="block text-xs font-bold text-gray-600 mb-1">Nomor Pesanan (Order No)</label>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Order Number (Order No)</label>
                         <div class="flex gap-2">
                             <input type="text" 
                                    name="order_number" 
@@ -298,7 +298,7 @@
                                    required 
                                    class="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-sm uppercase font-bold focus:outline-none focus:border-[#7F0017]">
                             <button type="submit" class="bg-[#7F0017] hover:bg-amber-900 text-white font-bold px-4 py-2 rounded-xl text-sm transition">
-                                Lacak
+                                Track
                             </button>
                         </div>
                     </form>
@@ -338,15 +338,15 @@
                         
                         <!-- Step 1: Personal & Table Information -->
                         <div id="step1" class="checkout-step">
-                            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Informasi Pemesan</h2>
+                            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Customer Information</h2>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-1">Nama Pemesan <span class="text-red-500">*</span></label>
-                                    <input type="text" name="customer_name" id="customerName" required placeholder="Contoh: Budi Santoso" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-[#7F0017]">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Customer Name <span class="text-red-500">*</span></label>
+                                    <input type="text" name="customer_name" id="customerName" required placeholder="e.g. John Doe" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-[#7F0017]">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-1">Nomor Telepon / WhatsApp <span class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Phone Number / WhatsApp <span class="text-red-500">*</span></label>
                                     <div class="flex items-center border border-gray-300 rounded-xl overflow-hidden focus-within:border-[#7F0017]">
                                         <div class="flex items-center px-3 bg-gray-100 border-r border-gray-300">
                                             <img src="{{ asset('img/Icon/Indonesia.png') }}" class="w-5 h-5 mr-1.5">
@@ -356,25 +356,25 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-1">Nomor Meja Restoran <span class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Restaurant Table Number <span class="text-red-500">*</span></label>
                                     <input type="number" name="table_number" id="tableNumber" required min="1" max="99" value="1" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-[#7F0017]">
-                                    <span class="text-xs text-gray-400">Pilih nomor meja tempat Anda duduk (1 - 99)</span>
+                                    <span class="text-xs text-gray-400">Select your table number (1 - 99)</span>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-1">Catatan Tambahan (Opsional)</label>
-                                    <input type="text" name="notes" id="orderNotes" placeholder="Catatan untuk chef / pelayan" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-[#7F0017]">
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Additional Notes (Optional)</label>
+                                    <input type="text" name="notes" id="orderNotes" placeholder="Notes for chef / waiter" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-[#7F0017]">
                                 </div>
                             </div>
 
                             <button type="button" onclick="goToStep2()" class="w-full bg-[#7F0017] text-white font-extrabold text-lg py-4 rounded-full hover:bg-amber-900 duration-300 shadow-xl">
-                                Lanjut ke Pembayaran
+                                Proceed to Payment
                             </button>
                         </div>
 
                         <!-- Step 2: Payment Selection -->
                         <div id="step2" class="checkout-step hidden">
-                            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Metode Pembayaran</h2>
-                            <p class="text-gray-500 text-sm mb-6">Pilih salah satu metode pembayaran di bawah ini:</p>
+                            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Payment Method</h2>
+                            <p class="text-gray-500 text-sm mb-6">Choose one of the payment methods below:</p>
                             
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
                                 <label class="border-2 border-[#7F0017] bg-red-50 rounded-2xl p-4 cursor-pointer hover:border-[#7F0017] transition-all payment-option flex flex-col items-center justify-center">
@@ -395,26 +395,26 @@
                                 <label class="border-2 border-gray-200 rounded-2xl p-4 cursor-pointer hover:border-[#7F0017] transition-all payment-option flex flex-col items-center justify-center">
                                     <input type="radio" name="payment_method" value="cash" class="hidden" onchange="selectPayment(this)">
                                     <img src="{{ asset('img/Icon/Payment-checkout.png') }}" class="h-10 w-auto mb-2">
-                                    <span class="text-xs font-bold text-gray-800">Bayar di Kasir</span>
+                                    <span class="text-xs font-bold text-gray-800">Pay at Cashier</span>
                                 </label>
                             </div>
 
                             <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 mb-8 flex justify-between items-center">
                                 <div>
-                                    <p class="text-xs text-gray-500 uppercase font-bold">Total yang Harus Dibayar</p>
+                                    <p class="text-xs text-gray-500 uppercase font-bold">Total Amount Due</p>
                                     <p class="text-2xl font-black text-[#7F0017]">Rp {{ number_format($total ?? 0, 0, ',', '.') }}</p>
                                 </div>
                                 <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">
-                                    ✓ Siap Diproses
+                                    ✓ Ready to Process
                                 </span>
                             </div>
 
                             <div class="flex gap-4">
                                 <button type="button" onclick="goToStep1()" class="w-1/3 bg-gray-200 text-gray-700 font-bold text-lg py-4 rounded-full hover:bg-gray-300 duration-200">
-                                    Kembali
+                                    Back
                                 </button>
                                 <button type="submit" class="w-2/3 bg-[#7F0017] text-white font-extrabold text-lg py-4 rounded-full hover:bg-amber-900 duration-300 shadow-xl">
-                                    Konfirmasi & Buat Pesanan
+                                    Confirm & Place Order
                                 </button>
                             </div>
                         </div>
@@ -452,7 +452,7 @@
             const table = document.getElementById('tableNumber').value;
 
             if (!name || !phone || !table) {
-                alert('Silakan lengkapi nama pemesan, nomor telepon, dan nomor meja.');
+                alert('Please fill in customer name, phone number, and table number.');
                 return;
             }
 
@@ -474,10 +474,10 @@
         function applyVoucher() {
             const input = document.getElementById('voucherInput');
             if (input.value.trim()) {
-                alert('Voucher "' + input.value.trim() + '" berhasil diterapkan!');
+                alert('Voucher "' + input.value.trim() + '" applied successfully!');
                 input.value = '';
             } else {
-                alert('Silakan masukkan kode voucher terlebih dahulu.');
+                alert('Please enter a voucher code first.');
             }
         }
     </script>

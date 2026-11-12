@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class CartController extends Controller
 {
     /**
-     * Tampilkan halaman keranjang belanja
+     * Display shopping cart page
      */
     public function index()
     {
@@ -44,12 +44,12 @@ class CartController extends Controller
             }
         }
 
-        // Biaya pengiriman dan pajak opsional
+        // Delivery fee and tax
         $deliveryFee = 0;
         $taxFee = 0;
         $total = $subtotal + $deliveryFee + $taxFee;
 
-        // Ambil riwayat pesanan sesi saat ini untuk ditampilkan di cart
+        // Retrieve current session order history to display in cart
         $sessionId = session()->getId();
         $recentOrders = Order::with('items.menuItem')
             ->where('session_id', $sessionId)
@@ -61,7 +61,7 @@ class CartController extends Controller
     }
 
     /**
-     * Tambah item ke keranjang
+     * Add item to cart
      */
     public function add(Request $request)
     {
@@ -96,16 +96,16 @@ class CartController extends Controller
             $totalCount = array_sum(array_column($cart, 'quantity'));
             return response()->json([
                 'success' => true,
-                'message' => 'Menu berhasil ditambahkan ke keranjang!',
+                'message' => 'Item successfully added to cart!',
                 'cartCount' => $totalCount,
             ]);
         }
 
-        return redirect()->route('cart')->with('success', 'Menu berhasil ditambahkan ke keranjang!');
+        return redirect()->route('cart')->with('success', 'Item successfully added to cart!');
     }
 
     /**
-     * Update kuantitas item di keranjang
+     * Update item quantity in cart
      */
     public function update(Request $request)
     {
@@ -132,14 +132,14 @@ class CartController extends Controller
         session()->put('cart', $cart);
 
         if ($request->expectsJson() || $request->wantsJson()) {
-            return response()->json(['success' => true, 'message' => 'Keranjang diperbarui!']);
+            return response()->json(['success' => true, 'message' => 'Cart updated!']);
         }
 
-        return redirect()->route('cart')->with('success', 'Keranjang berhasil diperbarui!');
+        return redirect()->route('cart')->with('success', 'Cart successfully updated!');
     }
 
     /**
-     * Hapus item dari keranjang
+     * Remove item from cart
      */
     public function remove($id)
     {
@@ -150,16 +150,16 @@ class CartController extends Controller
             session()->put('cart', $cart);
         }
 
-        return redirect()->route('cart')->with('success', 'Item berhasil dihapus dari keranjang!');
+        return redirect()->route('cart')->with('success', 'Item successfully removed from cart!');
     }
 
     /**
-     * Kosongkan keranjang
+     * Clear cart
      */
     public function clear()
     {
         session()->forget('cart');
 
-        return redirect()->route('cart')->with('success', 'Keranjang berhasil dikosongkan!');
+        return redirect()->route('cart')->with('success', 'Cart successfully cleared!');
     }
 }

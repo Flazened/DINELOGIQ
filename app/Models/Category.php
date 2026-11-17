@@ -22,4 +22,9 @@ class Category extends Model
     {
         return $this->hasMany(MenuItem::class);
     }
+
+    public function productAddons(): HasMany
+    {
+        return $this->hasMany(ProductAddon::class);
+    }
 }

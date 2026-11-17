@@ -17,6 +17,12 @@ class GuestOrderFlowTest extends TestCase
     {
         parent::setUp();
         $this->seed(\Database\Seeders\MenuSeeder::class);
+        $this->admin = \App\Models\User::create([
+            'name' => 'Admin Dinelogiq',
+            'email' => 'admin_test@dinelogiq.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password123'),
+            'is_admin' => true,
+        ]);
     }
 
     public function test_guest_can_view_menu_page_with_seeded_items(): void
@@ -163,7 +169,7 @@ class GuestOrderFlowTest extends TestCase
             'status' => 'completed',
         ]);
 
-        $response = $this->get(route('admin.dashboard'));
+        $response = $this->actingAs($this->admin)->get(route('admin.dashboard'));
         $response->assertStatus(200);
         $response->assertSee('TOTAL MENU');
         $response->assertSee('ACTIVE ORDERS');
@@ -174,7 +180,7 @@ class GuestOrderFlowTest extends TestCase
         $category = Category::first();
 
         // 1. Create Menu Item
-        $response = $this->post(route('admin.menu-controller.store'), [
+        $response = $this->actingAs($this->admin)->post(route('admin.menu-controller.store'), [
             'name' => 'Spicy Ramen Baru',
             'price' => 60000,
             'category' => $category->name,
@@ -188,11 +194,11 @@ class GuestOrderFlowTest extends TestCase
         $menu = MenuItem::where('name', 'Spicy Ramen Baru')->first();
 
         // 2. Toggle Status
-        $this->patch(route('admin.menu.toggle.controller', $menu->id));
+        $this->actingAs($this->admin)->patch(route('admin.menu.toggle.controller', $menu->id));
         $this->assertEquals('unavailable', $menu->fresh()->status);
 
         // 3. Update Menu Item
-        $this->put("/admin/menu-controller/{$menu->id}", [
+        $this->actingAs($this->admin)->put("/admin/menu-controller/{$menu->id}", [
             'name' => 'Spicy Ramen Super',
             'price' => 65000,
             'category' => $category->name,
@@ -200,9 +206,10 @@ class GuestOrderFlowTest extends TestCase
         ]);
         $this->assertDatabaseHas('menu_items', ['name' => 'Spicy Ramen Super', 'price' => 65000]);
 
-        // 4. Delete Menu Item
-        $this->delete("/admin/menu-controller/{$menu->id}");
-        $this->assertDatabaseMissing('menu_items', ['id' => $menu->id]);
+        // 4. Delete Menu Item (Soft Delete for data integrity)
+        $this->actingAs($this->admin)->delete("/admin/menu-controller/{$menu->id}");
+        $this->assertNull(MenuItem::find($menu->id));
+        $this->assertDatabaseHas('menu_items', ['id' => $menu->id]);
     }
 
     public function test_admin_can_update_order_status(): void
@@ -217,7 +224,7 @@ class GuestOrderFlowTest extends TestCase
             'status' => 'pending',
         ]);
 
-        $response = $this->patch(route('admin.order.status.controller', $order->id), [
+        $response = $this->actingAs($this->admin)->patch(route('admin.order.status.controller', $order->id), [
             'status' => 'completed',
         ]);
 

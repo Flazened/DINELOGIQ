@@ -67,9 +67,14 @@ class OrderController extends Controller
             foreach ($cart as $id => $details) {
                 if (isset($menuItems[$id])) {
                     $menu = $menuItems[$id];
+
+                    if ($menu->status !== 'available') {
+                        throw new \Exception("Produk '{$menu->name}' saat ini tidak tersedia untuk dipesan.");
+                    }
+
                     $qty = is_array($details) ? ($details['quantity'] ?? 1) : (int) $details;
                     $itemNotes = is_array($details) ? ($details['notes'] ?? '') : '';
-                    $itemPrice = (int) $menu->price; // Snapshot harga asli dari DB
+                    $itemPrice = is_array($details) && isset($details['unit_price']) ? (int) $details['unit_price'] : (int) $menu->price;
                     $itemSubtotal = $itemPrice * $qty;
 
                     $totalAmount += $itemSubtotal;

@@ -47,6 +47,17 @@
                 </a>
             </nav>
         </div>
+
+        <!-- LOGOUT BUTTON -->
+        <div class="pt-6 border-t border-white/10">
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="flex items-center gap-4 py-3.5 px-6 rounded-xl hover:bg-white/5 text-gray-300 hover:text-red-400 font-bold transition group w-full text-left">
+                    <i class="fa-solid fa-right-from-bracket text-xl w-6 group-hover:scale-105 transition text-red-400"></i>
+                    <span class="text-lg">Logout</span>
+                </button>
+            </form>
+        </div>
     </aside>
 
     <!-- MAIN CONTENT -->

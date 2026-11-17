@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        'food' => [
+            'driver' => 'local',
+            'root' => public_path('img/Food'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/img/Food',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

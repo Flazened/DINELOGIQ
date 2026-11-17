@@ -189,6 +189,7 @@
                                     @foreach($customization['addons'] as $addon)
                                         <div class="addon-card border-2 border-gray-200 hover:border-[#7F0017] rounded-2xl p-3 cursor-pointer transition-all duration-200 bg-white flex items-center justify-between shadow-sm"
                                              onclick="toggleAddon(this, {{ $addon['price'] }}, '{{ addslashes($addon['name']) }}')">
+                                            <input type="checkbox" name="addons[]" value="{{ $addon['id'] }}" class="hidden addon-checkbox-input">
                                             
                                             <div class="flex items-center gap-3">
                                                 @if(!empty($addon['image']))
@@ -309,6 +310,7 @@
         function toggleAddon(card, price, addonName) {
             const index = selectedAddons.findIndex(a => a.name === addonName);
             const checkbox = card.querySelector('.addon-checkbox');
+            const checkboxInput = card.querySelector('.addon-checkbox-input');
 
             if (index > -1) {
                 // Deselect
@@ -317,6 +319,7 @@
                 card.classList.add('border-gray-200', 'bg-white');
                 checkbox.classList.remove('bg-[#7F0017]', 'border-[#7F0017]');
                 checkbox.classList.add('border-gray-300', 'text-transparent');
+                if (checkboxInput) checkboxInput.checked = false;
             } else {
                 // Select
                 selectedAddons.push({ name: addonName, price: price });
@@ -324,6 +327,7 @@
                 card.classList.add('border-[#7F0017]', 'bg-red-50/70', 'shadow-md');
                 checkbox.classList.remove('border-gray-300', 'text-transparent');
                 checkbox.classList.add('bg-[#7F0017]', 'border-[#7F0017]');
+                if (checkboxInput) checkboxInput.checked = true;
             }
 
             calculateLiveTotal();

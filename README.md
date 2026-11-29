@@ -1,20 +1,54 @@
-🍽️ DINELOGIQ
 
-Intelligent Restaurant Management & Smart Point-of-Sale Platform
+# 🍽️ DINELOGIQ
+### Intelligent Restaurant Management & Smart Point-of-Sale Platform
 
 <p align="center">
-  A modern, web-based restaurant management platform designed to simplify food ordering, product customization, and restaurant operations through an integrated Guest Ordering System and Administrator Dashboard.
-</p><p align="center">
-  ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
-  ![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-  ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-  ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-  ![MariaDB](https://img.shields.io/badge/MariaDB-10.11-003545?style=for-the-badge&logo=mariadb&logoColor=white)
-</p><p align="center">
-  ![Tests](https://img.shields.io/badge/Tests-31%20Passed-success?style=flat-square)
-  ![Security](https://img.shields.io/badge/Security-Multi--Layered-blue?style=flat-square)
-  ![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)
-</p>---
+  <strong>A Modern, Intelligent Restaurant Management & Smart POS Platform</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/MariaDB-10.11-003545?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tests-31%20Passed-28a745?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Security-Multi--Layered-blue?style=flat-square" alt="Security">
+  <img src="https://img.shields.io/badge/License-MIT-orange?style=flat-square" alt="License">
+</p>
+
+<p align="center">
+  A web-based restaurant management platform featuring seamless guest ordering, dynamic product customization, secure administrator access, and integrated order management.
+</p>
+
+---
+
+## 📑 Table of Contents
+
+1. [Project Overview](#-project-overview)
+2. [Project Objectives](#-project-objectives)
+3. [Key Features](#-key-features)
+4. [Technology Stack](#-technology-stack)
+5. [System Architecture](#-system-architecture)
+6. [Database Design](#-database-design)
+7. [Application Workflow](#-application-workflow)
+8. [Application Screenshots](#-application-screenshots)
+9. [System Requirements](#-system-requirements)
+10. [Installation and Setup](#-installation-and-setup)
+11. [Environment Configuration](#-environment-configuration)
+12. [User Guide](#-user-guide)
+13. [Administrator Guide](#-administrator-guide)
+14. [Security Implementation](#-security-implementation)
+15. [Testing and Quality Assurance](#-testing-and-quality-assurance)
+16. [Project Structure](#-project-structure)
+17. [Troubleshooting](#-troubleshooting)
+18. [Contribution Guidelines](#-contribution-guidelines)
+19. [License](#-license)
+
+---
 
 📑 Table of Contents
 

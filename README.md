@@ -24,32 +24,6 @@
   A web-based restaurant management platform featuring seamless guest ordering, dynamic product customization, secure administrator access, and integrated order management.
 </p>
 
----
-
-## 📑 Table of Contents
-
-1. [Project Overview](#-project-overview)
-2. [Project Objectives](#-project-objectives)
-3. [Key Features](#-key-features)
-4. [Technology Stack](#-technology-stack)
-5. [System Architecture](#-system-architecture)
-6. [Database Design](#-database-design)
-7. [Application Workflow](#-application-workflow)
-8. [Application Screenshots](#-application-screenshots)
-9. [System Requirements](#-system-requirements)
-10. [Installation and Setup](#-installation-and-setup)
-11. [Environment Configuration](#-environment-configuration)
-12. [User Guide](#-user-guide)
-13. [Administrator Guide](#-administrator-guide)
-14. [Security Implementation](#-security-implementation)
-15. [Testing and Quality Assurance](#-testing-and-quality-assurance)
-16. [Project Structure](#-project-structure)
-17. [Troubleshooting](#-troubleshooting)
-18. [Contribution Guidelines](#-contribution-guidelines)
-19. [License](#-license)
-
----
-
 📑 Table of Contents
 
 1. "Project Overview" (#-project-overview)

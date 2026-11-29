@@ -1,415 +1,1056 @@
-<div align="center">
+🍽️ DINELOGIQ
 
-  <h1>🍽️ DINELOGIQ</h1>
-  <p><b>A Modern, Intelligent Restaurant Management & Smart POS Platform</b></p>
+Intelligent Restaurant Management & Smart Point-of-Sale Platform
 
-  <p>
-    <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP"></a>
-    <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel"></a>
-    <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS"></a>
-    <a href="https://vitejs.dev"><img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"></a>
-    <a href="https://mariadb.org"><img src="https://img.shields.io/badge/MariaDB-10.11-003545?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB"></a>
-    <a href="https://docker.com"><img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"></a>
-  </p>
+<p align="center">
+  A modern, web-based restaurant management platform designed to simplify food ordering, product customization, and restaurant operations through an integrated Guest Ordering System and Administrator Dashboard.
+</p><p align="center">
+  ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+  ![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+  ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+  ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+  ![MariaDB](https://img.shields.io/badge/MariaDB-10.11-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+</p><p align="center">
+  ![Tests](https://img.shields.io/badge/Tests-31%20Passed-success?style=flat-square)
+  ![Security](https://img.shields.io/badge/Security-Multi--Layered-blue?style=flat-square)
+  ![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)
+</p>---
 
-  <p>
-    <img src="https://img.shields.io/badge/Tests-31%20Passed-emerald?style=flat-square&logo=githubactions" alt="Test Status">
-    <img src="https://img.shields.io/badge/Security-Multi--Layered-blue?style=flat-square" alt="Security">
-    <img src="https://img.shields.io/badge/License-MIT-orange?style=flat-square" alt="License">
-  </p>
+📑 Table of Contents
 
-  <sub>Mengintegrasikan pengalaman pemesanan mandiri tamu (Guest Ordering), akses administrator tersembunyi berkeamanan tinggi, manajemen menu & topping dinamis, serta pelacakan pesanan secara real-time.</sub>
-
-</div>
-
----
-
-## 📋 Daftar Isi
-
-1. [Tentang DINELOGIQ](#-tentang-dinelogiq)
-2. [Fitur Unggulan](#-fitur-unggulan)
-3. [Prasyarat Sistem](#-prasyarat-sistem)
-4. [Panduan Instalasi & Setup Lengkap](#-panduan-instalasi--setup-lengkap)
-   - [Metode 1: Instalasi Lokal (Rekomendasi Praktis)](#metode-1-instalasi-lokal-rekomendasi-praktis)
-   - [Metode 2: Menggunakan Docker / Podman](#metode-2-menggunakan-docker--podman)
-5. [Panduan Login Administrator (Secret Admin Access)](#-panduan-login-administrator-secret-admin-access)
-6. [Manajemen Produk & Kustomisasi (CRUD & Toppings)](#-manajemen-produk--kustomisasi-crud--toppings)
-7. [Pengujian Otomatis (Automated Testing)](#-pengujian-otomatis-automated-testing)
-8. [Struktur Proyek](#-struktur-proyek)
-9. [Troubleshooting & Solusi](#-troubleshooting--solusi)
-10. [Lisensi & Kontribusi](#-lisensi--kontribusi)
-
----
-
-## 📖 Tentang DINELOGIQ
-
-**DINELOGIQ** adalah solusi sistem manajemen restoran dan *Point-of-Sale* (POS) modern berbasis web. Sistem ini memisahkan dua pengalaman secara presisi:
-- **Pelanggan (Guest)**: Bebas memesan makanan/minuman secara instan tanpa hambatan pendaftaran akun (Zero Login Friction), memilih porsi, tingkat kepedasan, es, kemanisan, serta add-on topping otentik.
-- **Administrator (Secret Admin)**: Memiliki akses kontrol penuh atas produk, kategori, topping, dan status pesanan melalui rute tersembunyi yang terlindungi autentikasi ketat, rate limiting, anti-caching, dan enkripsi password mutakhir.
+1. "Project Overview" (#-project-overview)
+2. "Project Objectives" (#-project-objectives)
+3. "Key Features" (#-key-features)
+4. "Technology Stack" (#-technology-stack)
+5. "System Architecture" (#-system-architecture)
+6. "Database Design" (#-database-design)
+7. "Application Workflow" (#-application-workflow)
+8. "Screenshots" (#-application-screenshots)
+9. "System Requirements" (#-system-requirements)
+10. "Installation and Setup" (#-installation-and-setup)
+11. "Environment Configuration" (#-environment-configuration)
+12. "User Guide" (#-user-guide)
+13. "Administrator Guide" (#-administrator-guide)
+14. "Security Implementation" (#-security-implementation)
+15. "Testing and Quality Assurance" (#-testing-and-quality-assurance)
+16. "Project Structure" (#-project-structure)
+17. "Troubleshooting" (#-troubleshooting)
+18. "Contribution Guidelines" (#-contribution-guidelines)
+19. "License" (#-license)
 
 ---
 
-## ⭐ Fitur Unggulan
+📖 Project Overview
 
-### 🛒 1. Seamless Guest Ordering (Pemesanan Tamu)
-- **Tanpa Login Wajib**: Pengunjung dapat langsung memilih menu, mengatur meja, dan checkout tanpa registrasi.
-- **Interactive Product Customization**:
-  - *Portion Size*: Pilihan ukuran porsi (Small, Regular, Large) dengan penyesuaian harga real-time.
-  - *Taste Profiling*: Pilihan tingkat kepedasan ramen (Level 0–3), tingkat es, dan tingkat kemanisan minuman.
-  - *Add-ons & Toppings*: Penambahan telur ramen, nori, jamur, boba, keju, dan topping lainnya.
-- **Keranjang Cerdas & Pelacakan Meja**: Keranjang belanja tersinkronisasi via session dan pelacakan status pesanan secara langsung (`pending` → `processing` → `completed`).
+DINELOGIQ is a modern restaurant management and Smart Point-of-Sale (POS) platform built using Laravel. It provides an integrated digital solution for managing restaurant menus, processing customer orders, customizing food and beverages, and monitoring restaurant operations.
 
-### 🔐 2. Secret Admin Authentication (Autentikasi Tersembunyi)
-- **Zero Public Footprint**: Tidak ada tombol "Admin Login" pada navbar, footer, maupun halaman publik.
-- **Configurable Secret Slug**: URL login dikonfigurasi melalui file `.env` (`ADMIN_LOGIN_PATH`), bukan hardcoded.
-- **Brute-Force Rate Limiting**: Batas 5 percobaan per menit per IP untuk mencegah serangan brute force.
-- **Anti User Enumeration**: Pesan kesalahan generik untuk mencegah penyerang menebak validitas email.
-- **Session Protection**: Session ID diregenerasi secara otomatis saat login dan seluruh token diinvalidasi saat logout.
-- **Anti-Caching (Back Button Protection)**: Header HTTP `no-store, no-cache, must-revalidate` memastikan tombol *Back* browser tidak menampilkan halaman admin yang telah logout.
+The application is designed around two primary user experiences:
 
-### 🍱 3. Admin Product Management (CRUD Lengkap)
-- **Create**: Tambah menu baru dengan kategori, deskripsi, harga valid, dan upload gambar ber-MIME aman.
-- **Read**: Tabel menu interaktif dengan eager loading kategori dan status visual.
-- **Update**: Edit informasi menu, harga, dan ganti gambar produk (membersihkan file lama secara otomatis).
-- **Soft Delete**: Penghapusan menu menggunakan *soft delete* agar riwayat transaksi dan foreign key pesanan pelanggan tidak rusak.
-- **Availability Toggle**: Aktifkan/nonaktifkan ketersediaan menu secara instan (menu nonaktif otomatis disembunyikan dari pengunjung).
+1. Guest Ordering System
 
-### 🍡 4. Toppings & Add-ons Management
-- **Database-Driven Add-ons**: 21+ topping bawaan (Cold Drinks, Hot Drinks, Dessert, Appetizer, Side Dish, Ramen) tersimpan di database `product_addons`.
-- **Integrasi Admin Tab**: Beralih antara tab *"Menu Items"* dan *"Toppings & Add-ons"* di halaman admin menu.
-- **Server-Side Price Integrity**: Seluruh harga dasar produk, porsi, dan add-ons diverifikasi serta dihitung ulang oleh server untuk mencegah manipulasi harga dari browser.
+Customers can access the restaurant's digital menu and place orders without creating an account or logging in.
 
----
+Customers can:
 
-## 🧰 Prasyarat Sistem
+- Browse available food and beverages.
+- View detailed product information.
+- Customize product portions and preferences.
+- Select additional toppings and add-ons.
+- Manage their shopping cart.
+- Specify their table information.
+- Complete checkout.
+- Track their order status.
 
-Sebelum memulai instalasi, pastikan sistem Anda telah terpasang:
+2. Administrator Management System
 
-| Perangkat Lunak | Versi Minimal | Fungsi |
-|---|---|---|
-| **PHP** | `^8.3` | Eksekusi runtime Laravel |
-| **Composer** | `^2.6` | Manajemen dependensi PHP |
-| **Node.js & NPM** | `^18.x` / `^20.x` | Manajemen paket JavaScript & build Vite |
-| **MariaDB / MySQL** | `10.11+` / `8.0+` | Database utama (atau SQLite untuk dev ringan) |
-| **Docker / Podman** | *(Opsional)* | Deployment berbasis container |
+Administrators have access to a dedicated management dashboard protected by authentication and authorization mechanisms.
 
-**Ekstensi PHP yang Wajib Aktif:**
-`BCMath`, `Ctype`, `cURL`, `DOM`, `Fileinfo`, `JSON`, `Mbstring`, `OpenSSL`, `PCRE`, `PDO`, `pdo_mysql` (atau `pdo_sqlite`), `Tokenizer`, `XML`.
+Administrators can:
+
+- Monitor restaurant statistics.
+- Manage food and beverage products.
+- Organize product categories.
+- Manage toppings and add-ons.
+- Control product availability.
+- Monitor incoming customer orders.
+- Update order processing statuses.
+
+DINELOGIQ aims to provide a more efficient restaurant ordering experience while simplifying administrative operations through a centralized management system.
 
 ---
 
-## 🚀 Panduan Instalasi & Setup Lengkap
+🎯 Project Objectives
 
-### Metode 1: Instalasi Lokal (Rekomendasi Praktis)
+The main objectives of DINELOGIQ are:
 
-#### 1. Clone Repositori
-```bash
+1. Digitalize Restaurant Ordering: Provide customers with a convenient digital ordering experience.
+2. Simplify Restaurant Management: Centralize product, topping, and order management.
+3. Improve Customer Experience: Allow customers to customize their orders according to their preferences.
+4. Maintain Data Integrity: Ensure that product prices and order calculations are validated on the server.
+5. Improve Application Security: Protect administrative operations using authentication, authorization, session protection, and rate limiting.
+6. Provide Real-Time Order Monitoring: Allow customers and administrators to monitor order status updates.
+
+---
+
+⭐ Key Features
+
+🛒 1. Guest Ordering System
+
+A customer-friendly ordering system that does not require account registration.
+
+Features:
+
+- Direct access to the restaurant menu.
+- Product detail pages.
+- Shopping cart management.
+- Session-based cart storage.
+- Table information management.
+- Checkout and order creation.
+- Order status tracking.
+
+🍜 2. Dynamic Product Customization
+
+Customers can personalize their food and beverages before adding them to the cart.
+
+Customization options include:
+
+Customization| Available Options
+Portion Size| Small, Regular, Large
+Ramen Spiciness| Level 0–3
+Ice Level| Customizable
+Sweetness Level| Customizable
+Additional Toppings| Eggs, Nori, Mushrooms, Boba, Cheese, etc.
+
+Product customization and additional prices are calculated and validated by the backend.
+
+🛍️ 3. Smart Shopping Cart
+
+The shopping cart allows customers to manage their selected products before checkout.
+
+Features:
+
+- Add products to cart.
+- Update product quantities.
+- Remove products.
+- Display customized product information.
+- Calculate item prices and order totals.
+- Preserve cart data through sessions.
+
+📦 4. Order Management
+
+The application provides an integrated order management system.
+
+Features:
+
+- Store completed customer orders.
+- Generate order records in the database.
+- Maintain order item information.
+- Track order processing status.
+- Allow administrators to update order statuses.
+
+Supported order statuses:
+
+- "pending"
+- "processing"
+- "completed"
+
+🔐 5. Secure Administrator Authentication
+
+DINELOGIQ implements a dedicated administrator authentication system.
+
+Security features:
+
+- Configurable administrator login URL.
+- No public administrator login button.
+- Password hashing using Bcrypt.
+- Login rate limiting.
+- Generic authentication error messages.
+- Session regeneration after successful login.
+- Session invalidation during logout.
+- HTTP cache protection for administrative pages.
+- Role-based authorization through administrator middleware.
+
+🍱 6. Product Management (CRUD)
+
+Administrators can manage restaurant products through a dedicated management interface.
+
+Features:
+
+Operation| Description
+Create| Add new food and beverage products
+Read| Display and browse product information
+Update| Edit product details and pricing
+Delete| Soft-delete products
+Availability| Enable or disable product availability
+Image Upload| Upload and replace product images
+
+Soft deletion helps preserve historical order information when a product is removed from the active catalog.
+
+🍡 7. Toppings & Add-ons Management
+
+The application supports database-driven toppings and additional product options.
+
+Features:
+
+- More than 21 predefined add-ons.
+- Create new toppings.
+- Edit topping information.
+- Configure additional prices.
+- Assign toppings to relevant categories.
+- Enable or disable topping availability.
+- Display active toppings to customers.
+
+📊 8. Administrator Dashboard
+
+A centralized dashboard provides administrators with an overview of restaurant operations.
+
+Features:
+
+- Restaurant statistics.
+- Order monitoring.
+- Product management access.
+- Order management access.
+- Administrative navigation.
+
+---
+
+🧰 Technology Stack
+
+DINELOGIQ is developed using the following technologies:
+
+Technology| Version| Purpose
+PHP| 8.3+| Backend programming language
+Laravel| 13.x| Backend framework
+Tailwind CSS| v4| Frontend styling
+JavaScript| ES Modules| Client-side interactions
+Vite| Project dependency| Frontend asset bundling
+MariaDB| 10.11| Relational database
+MySQL| 8.0+| Alternative database
+SQLite| Development option| Lightweight database
+Composer| 2.6+| PHP dependency management
+Node.js| 18+/20+| JavaScript runtime
+NPM| Compatible version| JavaScript package management
+PHPUnit| 12.5+| Automated testing
+Docker| Optional| Containerized development
+
+Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- Laravel Artisan CLI
+- phpMyAdmin (optional database management)
+
+---
+
+🏗️ System Architecture
+
+DINELOGIQ follows the Model-View-Controller (MVC) architectural pattern provided by Laravel.
+
+This architecture separates application responsibilities into three main components.
+
+1. Model
+
+Models handle database interactions and represent application entities.
+
+Main models:
+
+- "User"
+- "Category"
+- "MenuItem"
+- "ProductAddon"
+- "Order"
+- "OrderItem"
+
+2. View
+
+Views are responsible for rendering the user interface.
+
+Main view directories:
+
+- "resources/views/landing/" — Customer-facing pages.
+- "resources/views/admin/" — Administrator dashboard and management pages.
+- "resources/views/auth/" — Administrator authentication pages.
+- "resources/views/partials/" — Shared interface components.
+
+3. Controller
+
+Controllers handle incoming requests, application logic, and communication between models and views.
+
+Controllers are organized into two main groups:
+
+Guest Controllers
+
+- "HomeController"
+- "MenuController"
+- "DetailController"
+- "CartController"
+- "OrderController"
+
+Administrator Controllers
+
+- "DashboardController"
+- "MenuManagementController"
+- "AddonManagementController"
+- "OrderManagementController"
+
+Architecture Overview
+
+                  DINELOGIQ APPLICATION
+                           |
+                 Laravel Web Application
+                           |
+                  HTTP Request Routing
+                           |
+                    routes/web.php
+                           |
+              +------------+------------+
+              |                         |
+        GUEST MODULE               ADMIN MODULE
+              |                         |
+       Guest Controllers         Admin Middleware
+              |                         |
+       Product Catalog           Authentication
+              |                         |
+       Product Details           Admin Controllers
+              |                         |
+       Shopping Cart              Management Views
+              |                         |
+       Checkout                   Dashboard
+              |                         |
+              +------------+------------+
+                           |
+                      Eloquent ORM
+                           |
+                    Database Models
+                           |
+                 MariaDB / MySQL / SQLite
+
+---
+
+🗄️ Database Design
+
+DINELOGIQ uses a relational database to store restaurant information, products, customization options, and customer transactions.
+
+Main Database Entities
+
+Entity| Responsibility
+"users"| Stores administrator account information
+"categories"| Stores product categories
+"menu_items"| Stores food and beverage information
+"product_addons"| Stores additional toppings and customization options
+"orders"| Stores customer order information
+"order_items"| Stores individual products associated with orders
+
+Conceptual Relationships
+
+- A category organizes multiple menu items.
+- A menu item belongs to a category.
+- Product add-ons provide additional customization options.
+- An order contains its associated order items.
+- Order items preserve information about purchased products.
+- Historical order information is maintained when menu items are soft-deleted.
+
+The actual database structure is defined by Laravel migrations inside:
+
+database/migrations/
+
+Database initialization and default data provisioning are handled by:
+
+database/seeders/
+
+---
+
+🔄 Application Workflow
+
+Guest Ordering Workflow
+
+Customer Visits Website
+          |
+          v
+     Browse Menu
+          |
+          v
+   Select a Product
+          |
+          v
+ Customize Product
+          |
+          v
+   Add to Cart
+          |
+          v
+ Review Shopping Cart
+          |
+          v
+       Checkout
+          |
+          v
+ Server-Side Validation
+          |
+          v
+  Save Order to Database
+          |
+          v
+  Track Order Status
+
+Administrator Workflow
+
+Administrator Opens Secret Login URL
+                  |
+                  v
+          Enter Credentials
+                  |
+                  v
+        Authentication Validation
+                  |
+                  v
+           Admin Dashboard
+                  |
+          +-------+-------+
+          |       |       |
+          v       v       v
+        Menu   Toppings  Orders
+       CRUD    Management Management
+          |       |       |
+          +-------+-------+
+                  |
+                  v
+          Database Updates
+
+---
+
+🖥️ Application Screenshots
+
+Screenshots can be added to the repository to demonstrate the application's actual interface.
+
+Recommended screenshot structure:
+
+docs/
+└── screenshots/
+    ├── landing-page.png
+    ├── menu-catalog.png
+    ├── product-customization.png
+    ├── shopping-cart.png
+    ├── admin-login.png
+    ├── admin-dashboard.png
+    ├── menu-management.png
+    └── order-management.png
+
+Once the screenshots have been added, display them using:
+
+![Landing Page](docs/screenshots/landing-page.png)
+![Menu Catalog](docs/screenshots/menu-catalog.png)
+![Product Customization](docs/screenshots/product-customization.png)
+![Shopping Cart](docs/screenshots/shopping-cart.png)
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+![Menu Management](docs/screenshots/menu-management.png)
+
+---
+
+💻 System Requirements
+
+Before installing DINELOGIQ, ensure that your development environment meets the following requirements.
+
+Requirement| Minimum Version
+PHP| 8.3
+Composer| 2.6
+Node.js| 18.x / 20.x
+NPM| Compatible with Node.js
+MariaDB| 10.11
+MySQL| 8.0
+Git| Latest stable version
+Docker| Optional
+
+Required PHP Extensions
+
+Make sure the following PHP extensions are enabled:
+
+- BCMath
+- Ctype
+- cURL
+- DOM
+- Fileinfo
+- JSON
+- Mbstring
+- OpenSSL
+- PCRE
+- PDO
+- PDO MySQL or PDO SQLite
+- Tokenizer
+- XML
+
+---
+
+🚀 Installation and Setup
+
+There are two recommended installation methods.
+
+Method 1: Local Installation
+
+Step 1. Clone the Repository
+
 git clone https://github.com/Flazened/DINELOGIQ.git
-cd DINELOGIQ
-```
 
-#### 2. Install Dependensi PHP & JavaScript
-```bash
-# Install paket Composer
+cd DINELOGIQ
+
+Step 2. Install Dependencies
+
+Install PHP dependencies:
+
 composer install
 
-# Install paket NPM
+Install JavaScript dependencies:
+
 npm install
-```
 
-#### 3. Siapkan Environment Configuration (`.env`)
-Salin file konfigurasi contoh:
-```bash
+Step 3. Configure Environment
+
+Copy the example environment configuration:
+
 cp .env.example .env
-```
-Generate encryption key aplikasi:
-```bash
+
+Generate the application encryption key:
+
 php artisan key:generate
-```
 
-#### 4. Konfigurasi Database & Admin di `.env`
-Buka file `.env` Anda menggunakan editor teks (misal: `nano .env` atau VS Code) dan sesuaikan:
+Step 4. Configure the Database
 
-```ini
-APP_NAME=DINELOGIQ
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://localhost:8000
+For MariaDB or MySQL, configure the database settings inside ".env":
 
-# KONEKSI DATABASE (Contoh: MySQL / MariaDB)
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=dinelogiq
 DB_USERNAME=root
-DB_PASSWORD=password_database_anda
+DB_PASSWORD=your_database_password
 
-# KONFIGURASI AKSES RAHASIA ADMINISTRATOR
-ADMIN_LOGIN_PATH=akses-internal-d1n3l0g1q-x9z2
+Create an empty database named "dinelogiq" before proceeding.
+
+Alternatively, SQLite can be used for lightweight development:
+
+DB_CONNECTION=sqlite
+
+Create the SQLite database file:
+
+touch database/database.sqlite
+
+Step 5. Configure Administrator Environment Variables
+
+Configure the administrator account through environment variables:
+
+ADMIN_LOGIN_PATH=your_private_admin_path
 ADMIN_DEFAULT_NAME="Admin Dinelogiq"
-ADMIN_DEFAULT_EMAIL="flazened@gmail.com"
-ADMIN_DEFAULT_PASSWORD="vQ8!rN4#zL2@pX7$kM9^dT6&"
-```
+ADMIN_DEFAULT_EMAIL="admin@example.com"
+ADMIN_DEFAULT_PASSWORD="your_secure_password"
 
-> [!TIP]
-> Jika Anda ingin mencoba cepat menggunakan SQLite tanpa MySQL server, set:
-> ```ini
-> DB_CONNECTION=sqlite
-> ```
-> lalu buat database kosong: `touch database/database.sqlite`.
+Use your own private values. Never publish real administrator credentials in the GitHub repository.
 
-#### 5. Jalankan Migrasi & Seeder Database
-Perintah berikut akan membuat seluruh tabel, men-seed 21+ topping, katalog menu awal, serta mem-provision akun administrator utama:
-```bash
+Step 6. Run Database Migrations and Seeders
+
+Initialize the database:
+
 php artisan migrate --seed
-```
 
-#### 6. Hubungkan Storage Publik (Untuk Gambar Produk)
-```bash
+This command creates the required database tables and provisions the initial application data, including predefined product add-ons and the administrator account.
+
+Step 7. Configure Public Storage
+
+Run:
+
 php artisan storage:link
-```
 
-#### 7. Jalankan Server Aplikasi
-Buka dua terminal terpisah:
+This creates the public storage symbolic link used by Laravel.
 
-**Terminal 1 (Vite Asset Bundler):**
-```bash
+Step 8. Start the Application
+
+Open two terminal sessions.
+
+Terminal 1 — Vite Development Server
+
 npm run dev
-```
 
-**Terminal 2 (Laravel Web Server):**
-```bash
+Terminal 2 — Laravel Development Server
+
 php artisan serve
-```
 
-Aplikasi sekarang aktif dan siap diakses di: **[http://localhost:8000](http://localhost:8000)** 🎉
+Open the application in your browser:
+
+http://localhost:8000
+
+The application is now ready for local development.
 
 ---
 
-### Metode 2: Menggunakan Docker / Podman
+Method 2: Docker / Podman Installation
 
-DINELOGIQ telah dilengkapi konfigurasi container `docker-compose.yml` untuk lingkungan terisolasi:
+DINELOGIQ also includes a Docker Compose configuration for containerized development.
 
-```bash
-# 1. Clone repo dan siapkan .env
+Step 1. Clone the Repository
+
 git clone https://github.com/Flazened/DINELOGIQ.git
+
 cd DINELOGIQ
+
+Step 2. Configure Environment
+
 cp .env.example .env
 
-# 2. Jalankan container di background
-# Jika menggunakan Docker:
-docker-compose up -d
+Ensure that the database environment variables match the database service configured in "docker-compose.yml".
 
-# Jika menggunakan Podman:
+Step 3. Start Containers
+
+Using Docker Compose:
+
+docker compose up -d
+
+Using Podman Compose:
+
 podman-compose up -d
-```
 
-Service yang otomatis berjalan:
-- **Web App**: [http://localhost:8000](http://localhost:8000)
-- **Vite Hot-Reload**: [http://localhost:5173](http://localhost:5173)
-- **phpMyAdmin**: [http://localhost:8080](http://localhost:8080) (User: `root`, Password: `123`)
+Step 4. Initialize the Application
 
----
+Execute the required Laravel setup commands inside the application container:
 
-## 🔑 Panduan Login Administrator (Secret Admin Access)
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
 
-Demi menjaga keamanan sistem, jalur masuk administrator tidak pernah ditampilkan kepada pengunjung umum.
+Ensure Composer and NPM dependencies have been installed in the application environment.
 
-### 1. Alamat Akses Halaman Login
-Buka browser dan ketikkan URL rahasia berikut:
-```text
-http://localhost:8000/akses-internal-d1n3l0g1q-x9z2
-```
-*(Path slug ini dapat Anda modifikasi di `.env` pada variabel `ADMIN_LOGIN_PATH`)*.
+Step 5. Access the Application
 
-### 2. Kredensial Administrator Awal
-- **Identity Email**: `flazened@gmail.com`
-- **Password**: `vQ8!rN4#zL2@pX7$kM9^dT6&`
+The configured services include:
 
-### 3. Alur Akses Dashboard
-1. Masukkan email dan password di formulir bertema Dinelogiq Dark Interface.
-2. Centang *"Remember session"* jika diperlukan.
-3. Klik tombol **AUTHENTICATE**. Sistem memvalidasi hash Bcrypt, mereset counter rate limiter, meregenerasi session ID, dan mengarahkan Anda ke **Admin Dashboard**:
-   - Dashboard: `http://localhost:8000/admin/dashboard`
-   - Manajemen Menu & Topping: `http://localhost:8000/admin/menu`
-   - Manajemen Pesanan: `http://localhost:8000/admin/order`
+Service| Address
+Web Application| http://localhost:8000
+Vite Development Server| http://localhost:5173
+phpMyAdmin| http://localhost:8080
 
-### 4. Cara Logout
-Klik tombol **Logout** (ikon pintu keluar berwarna merah) pada bagian bawah sidebar di halaman admin manapun. Session Anda akan dihapus total dan browser dibersihkan dari cache.
+Actual service availability depends on the ports and configuration defined in "docker-compose.yml".
 
 ---
 
-## 🍽️ Manajemen Produk & Kustomisasi (CRUD & Toppings)
+⚙️ Environment Configuration
 
-Admin dapat mengelola seluruh menu restoran dan opsi topping melalui:  
-👉 **[http://localhost:8000/admin/menu](http://localhost:8000/admin/menu)**
+The following environment variables are important for application configuration.
 
-### Tab 1: Menu Items
-- **Tambah Menu**: Klik tombol **+ ADD MENU**. Masukkan nama, harga (angka positif), kategori (Appetizer, Main Course, Side Dish, Dessert, Hot/Cold Drinks), deskripsi, dan upload foto makanan.
-- **Ubah Menu**: Klik ikon pensil biru pada baris tabel menu. Anda dapat memperbarui data atau mengunggah gambar pengganti.
-- **Hapus Menu**: Klik ikon tempat sampah merah. Sistem menjalankan *Soft Delete*, sehingga data pesanan pelanggan yang pernah membeli menu ini tetap tersimpan aman.
-- **Toggle Status**: Klik tombol status pill (hijau untuk `Available`, merah untuk `Unavailable`).
+Variable| Description
+"APP_NAME"| Application name
+"APP_ENV"| Application environment
+"APP_DEBUG"| Debug mode
+"APP_URL"| Application base URL
+"DB_CONNECTION"| Database driver
+"DB_HOST"| Database host
+"DB_PORT"| Database port
+"DB_DATABASE"| Database name
+"DB_USERNAME"| Database username
+"DB_PASSWORD"| Database password
+"ADMIN_LOGIN_PATH"| Private administrator login path
+"ADMIN_DEFAULT_NAME"| Initial administrator name
+"ADMIN_DEFAULT_EMAIL"| Initial administrator email
+"ADMIN_DEFAULT_PASSWORD"| Initial administrator password
 
-### Tab 2: Toppings & Add-ons
-- Klik tab **Toppings & Add-ons (21)** di bagian atas tabel.
-- **Tambah Topping**: Klik tombol **+ ADD TOPPING**. Isi nama, harga tambahan, kategori terkait (atau pilih *All Categories*), dan emoji/ikon.
-- **Status Topping**: Nonaktifkan topping kapan saja jika stok dapur habis. Topping nonaktif otomatis hilang dari halaman detail pesanan pelanggan.
+Important: Keep ".env" private and make sure it is excluded from Git tracking.
+
+For production deployments:
+
+APP_ENV=production
+APP_DEBUG=false
 
 ---
 
-## 🧪 Pengujian Otomatis (Automated Testing)
+👤 User Guide
 
-Aplikasi memiliki test suite komprehensif (31 unit & feature tests) yang memverifikasi seluruh alur keamanan, logika keranjang, integritas harga server-side, serta operasional CRUD:
+Customer Instructions
 
-Jalankan test suite dengan perintah:
-```bash
+1. Open the DINELOGIQ website.
+2. Browse the available restaurant menu.
+3. Select a product.
+4. Choose the preferred portion size and customization options.
+5. Select additional toppings if desired.
+6. Add the product to the shopping cart.
+7. Review the selected products and quantities.
+8. Enter the required table information.
+9. Proceed to checkout.
+10. Track the order status using the available tracking interface.
+
+Customers do not need to register or log in to place an order.
+
+---
+
+🔑 Administrator Guide
+
+Accessing the Administrator Dashboard
+
+The administrator login page is intentionally excluded from public navigation.
+
+To access the administrator interface:
+
+1. Obtain the configured administrator login path from the application's private environment configuration.
+2. Open the corresponding URL in your browser.
+3. Enter the administrator email and password.
+4. Complete authentication.
+5. Access the administrator dashboard.
+
+Administrator Dashboard
+
+The dashboard provides access to the application's administrative functions.
+
+Menu Management
+
+/admin/menu
+
+Administrators can:
+
+- Create new products.
+- View existing products.
+- Update product information.
+- Upload product images.
+- Soft-delete products.
+- Change product availability.
+
+Toppings & Add-ons Management
+
+Available through the toppings and add-ons tab inside the menu management interface.
+
+Administrators can:
+
+- Add new toppings.
+- Configure additional prices.
+- Assign category restrictions.
+- Update topping information.
+- Enable or disable toppings.
+
+Order Management
+
+/admin/order
+
+Administrators can:
+
+- View incoming orders.
+- Monitor order information.
+- Review purchased products.
+- Update order processing statuses.
+
+Logout
+
+Use the logout option in the administrator sidebar to terminate the authenticated session.
+
+---
+
+🛡️ Security Implementation
+
+Security is an important consideration in DINELOGIQ.
+
+The application implements several backend security mechanisms.
+
+Security Mechanism| Implementation
+Password Protection| Bcrypt password hashing
+Authentication| Dedicated administrator authentication
+Authorization| Administrator middleware
+Brute-Force Protection| Login rate limiting
+Session Security| Session regeneration
+Logout Protection| Session invalidation
+Cache Protection| HTTP no-cache headers
+User Enumeration Prevention| Generic authentication errors
+Price Integrity| Server-side price calculation
+Product Validation| Server-side request validation
+File Upload Security| MIME type validation
+Historical Data| Soft deletion
+
+Server-Side Price Validation
+
+Product prices, portion adjustments, and additional topping costs are validated and calculated on the backend.
+
+This prevents the application from relying exclusively on prices submitted by the browser.
+
+Administrator Access Protection
+
+Administrator routes are protected through authentication and authorization middleware.
+
+The configurable private login path provides an additional layer of access concealment, but does not replace authentication or other security controls.
+
+---
+
+🧪 Testing and Quality Assurance
+
+DINELOGIQ includes automated unit and feature tests to verify important application functionality.
+
+Run the complete test suite using:
+
 php artisan test
-```
 
-**Ringkasan Test Coverage:**
-```text
-PASS  Tests\Unit\ExampleTest
-✓ that true is true
+Test Results
 
-PASS  Tests\Feature\ExampleTest
-✓ the application returns a successful response
+The documented test suite contains 31 passing tests and 121 assertions.
 
-PASS  Tests\Feature\GuestOrderFlowTest (9 tests)
-✓ guest can view menu page with seeded items
-✓ guest can view menu detail
-✓ guest can add item to cart
-✓ guest can update cart quantity and remove item
-✓ guest can checkout and order is saved in database
-✓ guest can track order status
-✓ admin dashboard displays correct stats
-✓ admin can crud menu item
-✓ admin can update order status
+Test Suite| Tests| Status
+Example Unit Test| 1| Passed
+Example Feature Test| 1| Passed
+GuestOrderFlowTest| 9| Passed
+AdminAuthenticationTest| 10| Passed
+AdminProductManagementTest| 10| Passed
+Total| 31| Passed
 
-PASS  Tests\Feature\AdminAuthenticationTest (10 tests)
-✓ guest cannot access admin dashboard and is redirected to secret login
-✓ guest cannot access crud endpoints
-✓ regular user cannot access admin dashboard (403 Forbidden)
-✓ admin can view secret login page
-✓ admin can login with valid credentials
-✓ login fails with invalid password without leaking info
-✓ login fails with unregistered email
-✓ brute force rate limiting activates after five attempts
-✓ admin can logout and session is terminated
-✓ admin responses include cache control headers to prevent history caching
+Tested Functionalities
 
-PASS  Tests\Feature\AdminProductManagementTest (10 tests)
-✓ admin can view menu list
-✓ admin can create menu with image upload
-✓ menu validation rejects negative price
-✓ admin can update menu and replace image
-✓ admin can toggle menu availability
-✓ soft delete preserves order transaction history
-✓ unavailable product cannot be ordered by guest
-✓ guest menu only displays available products
-✓ admin can manage product addons
-✓ server calculates item price with size and addons authentically
+Guest Ordering
 
-Tests:    31 passed (121 assertions)
-Duration: 2.22s
-```
+- Menu browsing.
+- Product details.
+- Adding products to cart.
+- Updating cart quantities.
+- Removing products.
+- Checkout processing.
+- Order database persistence.
+- Order status tracking.
+
+Administrator Authentication
+
+- Protected dashboard access.
+- Protected CRUD endpoints.
+- Administrator login.
+- Invalid credential handling.
+- Rate limiting.
+- Session regeneration.
+- Logout functionality.
+- Cache protection.
+
+Product Management
+
+- Product creation.
+- Product updates.
+- Image uploads.
+- Product availability.
+- Soft deletion.
+- Add-on management.
+- Server-side price calculations.
+
+These results represent the documented test suite; rerun the tests after making code changes to verify the current project state.
 
 ---
 
-## 📁 Struktur Proyek
+📁 Project Structure
 
-```text
+The main application structure is organized as follows:
+
 DINELOGIQ/
+│
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/
-│   │   │   ├── AuthController.php              # Secret Admin Auth & Rate Limiting
 │   │   │   ├── Admin/
-│   │   │   │   ├── DashboardController.php     # Ringkasan analitik & stat
-│   │   │   │   ├── MenuManagementController.php# CRUD Menu & upload file
-│   │   │   │   ├── AddonManagementController.php# CRUD Toppings & Add-ons
-│   │   │   │   └── OrderManagementController.php# Pengelolaan status pesanan
-│   │   │   └── Guest/
-│   │   │       ├── HomeController.php          # Landing page
-│   │   │       ├── MenuController.php          # Katalog menu publik
-│   │   │       ├── DetailController.php        # Opsi porsi & kustomisasi
-│   │   │       ├── CartController.php          # Keranjang & proteksi harga
-│   │   │       └── OrderController.php         # Checkout atomik transaksi
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── MenuManagementController.php
+│   │   │   │   ├── AddonManagementController.php
+│   │   │   │   └── OrderManagementController.php
+│   │   │   │
+│   │   │   ├── Guest/
+│   │   │   │   ├── HomeController.php
+│   │   │   │   ├── MenuController.php
+│   │   │   │   ├── DetailController.php
+│   │   │   │   ├── CartController.php
+│   │   │   │   └── OrderController.php
+│   │   │   │
+│   │   │   └── AuthController.php
+│   │   │
 │   │   └── Middleware/
-│   │       ├── AdminMiddleware.php             # Validasi hak akses administrator
-│   │       └── PreventBackHistory.php          # Header anti-cache HTTP
+│   │       ├── AdminMiddleware.php
+│   │       └── PreventBackHistory.php
+│   │
 │   └── Models/
-│       ├── User.php                            # User model & helper isAdmin()
-│       ├── Category.php                        # Kategori masakan & relasi
-│       ├── MenuItem.php                        # Menu dengan SoftDeletes
-│       ├── ProductAddon.php                    # Topping dinamis
-│       ├── Order.php                           # Order transaksi
-│       └── OrderItem.php                       # Order item snapshot dengan withTrashed()
+│       ├── User.php
+│       ├── Category.php
+│       ├── MenuItem.php
+│       ├── ProductAddon.php
+│       ├── Order.php
+│       └── OrderItem.php
+│
+├── bootstrap/
+│   └── app.php
+│
 ├── config/
-│   └── filesystems.php                         # Disk 'food' storage untuk gambar
+│   └── filesystems.php
+│
 ├── database/
-│   ├── migrations/                             # Skema migrasi database
-│   └── seeders/
-│       ├── AdminUserSeeder.php                 # Provisioning admin aman dari .env
-│       ├── MenuSeeder.php                      # Menu otentik bawaan
-│       └── ProductAddonSeeder.php              # 21 Add-ons bawaan
+│   ├── migrations/
+│   ├── seeders/
+│   │   ├── AdminUserSeeder.php
+│   │   ├── MenuSeeder.php
+│   │   └── ProductAddonSeeder.php
+│   └── database.sqlite
+│
+├── public/
+│
 ├── resources/
-│   └── views/
-│       ├── admin/                              # Template Dashboard, Menu, Order
-│       ├── auth/                               # Login rahasia administrator
-│       ├── landing/                            # Home, Menu, Cart, Detail, Track
-│       └── partials/                           # Header & Footer
+│   ├── views/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── landing/
+│   │   └── partials/
+│   │
+│   ├── css/
+│   └── js/
+│
 ├── routes/
-│   └── web.php                                 # Definisi rute guest & admin terlindungi
+│   └── web.php
+│
+├── storage/
+│
 ├── tests/
-│   └── Feature/                                # Test suite integrasi & keamanan
-├── CATATAN_PENTING_ADMIN_DAN_LOGIN.md          # Catatan kredensial teknis
-└── README.md                                   # Dokumentasi utama proyek
-```
+│   ├── Unit/
+│   └── Feature/
+│
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+├── docker-compose.yml
+├── BACKEND_IMPLEMENTATION_NOTES.md
+└── README.md
+
+Note: This structure highlights the main application directories. Some generated files and dependencies are omitted for readability.
 
 ---
 
-## 🔍 Troubleshooting & Solusi
+🔧 Troubleshooting
 
-### 1. Halaman Admin dialihkan ke login rahasia saat dibuka
-- **Penyebab**: Seluruh halaman `/admin/*` diwajibkan login administrator.
-- **Solusi**: Akses URL login rahasia di `http://localhost:8000/akses-internal-d1n3l0g1q-x9z2` dan lakukan login terlebih dahulu.
+1. Database Connection Error
 
-### 2. Akun terkunci karena percobaan login gagal ("Terlalu banyak percobaan")
-- **Penyebab**: Fitur proteksi brute-force mengunci IP selama 60 detik setelah 5 kali gagal.
-- **Solusi**: Tunggu 60 detik atau jalankan perintah pembersihan cache:
-  ```bash
-  php artisan cache:clear
-  ```
+Possible cause: Incorrect database configuration.
 
-### 3. Gambar menu baru yang diupload tidak tampil
-- **Solusi**: Pastikan symbolic link storage telah dibuat dan folder `public/img/Food/` memiliki izin tulis:
-  ```bash
-  php artisan storage:link
-  chmod -R 775 public/img/Food
-  ```
+Solution:
 
-### 4. Error database *"Table doesn't exist"*
-- **Solusi**: Jalankan migrasi dan seeder ulang:
-  ```bash
-  php artisan migrate:fresh --seed
-  ```
+- Verify database service status.
+- Check database host and port.
+- Confirm database name and credentials.
+- Ensure the required PHP database extension is enabled.
+
+2. Database Tables Do Not Exist
+
+Solution:
+
+php artisan migrate --seed
+
+For a fresh development database:
+
+php artisan migrate:fresh --seed
+
+Warning: "migrate:fresh" drops existing database tables and their data. Do not use it on a database containing important transactions.
+
+3. Vite Manifest Not Found
+
+Solution:
+
+npm install
+npm run build
+
+Alternatively, use the development server:
+
+npm run dev
+
+4. Product Images Are Not Displayed
+
+Solution:
+
+php artisan storage:link
+
+Check the configured filesystem disk, image paths, and directory permissions.
+
+5. Administrator Login Is Not Working
+
+Check the following:
+
+- Correct administrator email.
+- Correct administrator password.
+- Correct "ADMIN_LOGIN_PATH".
+- Administrator account exists in the database.
+- Environment configuration is loaded correctly.
+
+If environment configuration has been changed, clear cached configuration:
+
+php artisan config:clear
+
+6. Login Rate Limit Activated
+
+The authentication system limits repeated failed login attempts.
+
+Wait until the configured restriction period expires before attempting to authenticate again.
 
 ---
 
-## 🤝 Lisensi & Kontribusi
+🤝 Contribution Guidelines
 
-Proyek ini dirancang untuk keperluan akademik dan sistem restoran modern di bawah lisensi **MIT**.
+Contributions and improvements are welcome.
 
-1. Fork repositori ini
-2. Buat branch fitur baru (`git checkout -b fitur-keren-anda`)
-3. Lakukan commit perubahan (`git commit -m 'feat: menambahkan fitur X'`)
-4. Pastikan test suite lulus (`php artisan test`)
-5. Push ke branch Anda (`git push origin fitur-keren-anda`)
-6. Buka **Pull Request**
+To contribute:
+
+1. Fork the Repository
+
+Create your own fork of the DINELOGIQ repository.
+
+2. Clone Your Fork
+
+git clone https://github.com/YOUR_USERNAME/DINELOGIQ.git
+
+cd DINELOGIQ
+
+3. Create a Feature Branch
+
+git checkout -b feature/your-feature-name
+
+4. Implement Your Changes
+
+Follow the existing project structure and coding conventions.
+
+5. Run Automated Tests
+
+php artisan test
+
+6. Commit Your Changes
+
+git add .
+
+git commit -m "feat: add your feature"
+
+7. Push Your Branch
+
+git push origin feature/your-feature-name
+
+8. Create a Pull Request
+
+Submit a pull request describing your changes and improvements.
 
 ---
 
-<div align="center">
-  <sub>Dibangun dengan dedikasi tinggi dan perhatian penuh pada <b>Keamanan Backend</b>, <b>Integritas Data</b>, serta <b>Zero UI Regression</b>.</sub><br>
+📄 License
+
+DINELOGIQ is distributed under the MIT License.
+
+You are permitted to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software under the terms of the MIT License.
+
+See the "LICENSE" file for the complete license terms.
+
+---
+
+👨‍💻 Project Information
+
+Project Name: DINELOGIQ
+Project Type: Web-Based Restaurant Management & Smart POS System
+Backend Framework: Laravel
+Architecture: Model-View-Controller (MVC)
+Database: MariaDB / MySQL / SQLite
+Repository: https://github.com/Flazened/DINELOGIQ
+
+---
+
+<p align="center">
+  <b>DINELOGIQ</b>
+  <br>
+  Intelligent Restaurant Management & Smart POS Platform
+  <br><br>
+  <sub>Designed to improve restaurant operations through digital ordering, intelligent product management, and secure backend architecture.</sub>
+  <br><br>
   <sub>Copyright © 2026 DINELOGIQ. All rights reserved.</sub>
-</div>
+</p>
